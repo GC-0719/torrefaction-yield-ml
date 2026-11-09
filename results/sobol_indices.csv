@@ -1,0 +1,10 @@
+feature,S1,S1 conf,ST,ST conf
+torrefaction_temp,0.8228,0.0446,0.8556,0.043
+torrefaction_time_min,0.0165,0.0086,0.0168,0.0035
+volatile_carbon,0.0313,0.0127,0.0465,0.0045
+fixed_carbon,0.0279,0.0122,0.0359,0.0031
+ash,0.0068,0.0083,0.0186,0.0018
+cellulose,0.0051,0.0052,0.0072,0.0007
+hemicellulose,0.0051,0.0062,0.0137,0.0014
+lignin,0.0382,0.0173,0.0698,0.0071
+higher_heating_value,0.0109,0.0073,0.0113,0.0009
