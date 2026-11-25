@@ -1,8 +1,8 @@
-"""Run the pipeline: uv run python run_pipeline.py [clean|features|baseline|tune|sensitivity|all]"""
+"""Run the pipeline: uv run python run_pipeline.py [clean|features|selection|baseline|tune|sensitivity|all]"""
 import argparse
 import time
 
-STEPS = ["clean", "features", "baseline", "tune", "sensitivity"]
+STEPS = ["clean", "features", "selection", "baseline", "tune", "sensitivity"]
 
 
 def main():
@@ -21,6 +21,9 @@ def main():
         elif step == "features":
             from torrefy import features
             features.run()
+        elif step == "selection":
+            from torrefy import features
+            features.run_selection()
         elif step == "baseline":
             from torrefy import evaluate
             evaluate.run_baseline()
