@@ -12,10 +12,16 @@ Requires [uv](https://docs.astral.sh/uv/). Python 3.11 and all packages are pinn
 uv sync
 ```
 
+**TabPFN** (pretrained tabular foundation model) needs a one-time licence acceptance at
+https://ux.priorlabs.ai (Licenses tab) and an API key exported as `TABPFN_TOKEN` in your shell profile; the
+~0.9 GB weights are then cached in `~/Library/Caches/tabpfn` and it runs offline. On macOS, PyTorch's OpenMP runtime
+crashes LightGBM/XGBoost/CatBoost in the same process, so the pipeline runs TabPFN in separate worker processes
+(`models.fresh_pool`).
+
 ## Run
 
 ```bash
-uv run python run_pipeline.py all          # clean → features → baseline → tune → sensitivity
+uv run python run_pipeline.py all          # clean → features → selection → baseline → tune → sensitivity → stats
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/report.ipynb
 ```
 
@@ -25,10 +31,18 @@ Steps can be run on their own, e.g. `uv run python run_pipeline.py clean baselin
 | Step | Time (10 cores) | Writes |
 |---|---|---|
 | `clean` | 1 s | `data/processed/forest_clean.csv`, `results/cleaning_log.txt`, `data_summary.csv`, `species_counts.csv` |
-| `features` | ~8 min | `results/feature_study.csv` |
-| `baseline` | ~1.5 min | `results/baseline_metrics.csv`, `baseline_predictions.csv` |
-| `tune` | ~18 min | `results/tuning_comparison.csv`, `tuning_nested.csv`, `tuned_params.json`, `tuned_holdout.csv`, `default_vs_tuned.csv` |
+| `features` | ~10 min | `results/feature_study.csv` (incl. the teammate's 9- and 13-input sets) |
+| `selection` | ~1 min | `results/feature_selection.csv`, `feature_selection_paths.csv` (forward selection inside nested CV) |
+| `baseline` | ~4 min | `results/baseline_metrics.csv`, `baseline_predictions.csv` |
+| `tune` | ~45 min | `results/tuning_comparison.csv`, `tuning_nested.csv`, `tuned_params.json`, `tuned_holdout.csv`, `default_vs_tuned.csv` |
 | `sensitivity` | ~10 s | `results/best_model.joblib`, `shap_*.csv`, `sobol_*.csv`, `oat_sensitivity.csv`, `pdp_*.csv` |
+| `stats` | ~7 min | `results/model_comparison_{random,group}.csv`, `conformal_coverage.csv`, `learning_curve.csv` |
+
+The imputation study is run on its own (`uv run python -c "from torrefy import impute; impute.run_study()"`, ~15 min)
+and writes `results/imputation_{study,masking,formulas}.csv`.
+
+Models: RF, ExtraTrees, GBR, XGBoost, LightGBM, CatBoost, HistGB, SVR, ANN (MLP), Gaussian process, KNN, TabPFN,
+Ridge, and a stacking ensemble of GBR/XGBoost/ExtraTrees/CatBoost.
 
 The report notebook reads only `results/` and saves all figures to `results/figures/` (600 dpi PNG).
 
@@ -50,9 +64,11 @@ src/torrefy/config.py      paths, seed, features, CV settings
 src/torrefy/data.py        cleaning rules (every change is logged)
 src/torrefy/models.py      model zoo: imputer → Yeo-Johnson → model, fit inside each fold
 src/torrefy/evaluate.py    metrics, fixed 80/20 hold-out, random and feedstock-grouped CV
-src/torrefy/features.py    feature-set / monotone-constraint study
+src/torrefy/features.py    feature-set study and nested forward selection
+src/torrefy/impute.py      literature fills, fitted imputers, imputation study
 src/torrefy/tuning.py      search spaces, grid / random / Optuna, nested CV
 src/torrefy/sensitivity.py SHAP, Sobol, OAT, partial dependence
+src/torrefy/stats.py       corrected t-test, Friedman/Nemenyi, conformal coverage, learning curve
 run_pipeline.py            command-line entry point
 predict.py                 predictions from the saved best model
 notebooks/report.ipynb     figures and tables for the write-up
@@ -66,9 +82,12 @@ notebooks/report.ipynb     figures and tables for the write-up
 - **Two CV schemes.** *Random CV* shuffles runs, so a feedstock's other runs are in training: it measures prediction
   at new conditions for studied feedstocks. *Feedstock held out* (GroupKFold over feedstock series) measures
   prediction for unseen feedstocks. Both are reported everywhere; the second is much lower (see `feature_study.csv`).
-- **Monotone constraints.** LightGBM and XGBoost are constrained so predicted yield cannot rise with temperature or
-  residence time. Sensitivity analysis uses the best constrained model (unconstrained GBR scored slightly higher but
-  its partial dependence let yield rise with time).
+- **Missing values.** Boosting models and TabPFN handle missing inputs natively (best in the imputation study);
+  other models use median imputation fit inside each fold. Published correlations (Parikh, Channiwala) were scored
+  against measured values and found worse than the mean for these feedstocks, so only exact fills are applied.
+- **Monotone constraints.** LightGBM, XGBoost, CatBoost and HistGB are constrained so predicted yield cannot rise with temperature or
+  residence time. Sensitivity analysis uses the best constrained model (TabPFN and unconstrained GBR score
+  higher, but their partial dependence is not guaranteed to be physical).
 - **Data cleaning** (details in `results/cleaning_log.txt`): non-forest feedstocks dropped; raw-feedstock reference
   rows, >350 °C pyrolysis rows and ramp-only runs dropped; HHV values in GJ/kg converted; torrefied-product proximate/HHV
   values that had been entered as feedstock properties removed (duplicate rows) or replaced by the series' raw values.

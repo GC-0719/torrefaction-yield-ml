@@ -1,8 +1,8 @@
-"""Run the pipeline: uv run python run_pipeline.py [clean|features|selection|baseline|tune|sensitivity|all]"""
+"""Run the pipeline: uv run python run_pipeline.py [clean|features|selection|baseline|tune|sensitivity|stats|all]"""
 import argparse
 import time
 
-STEPS = ["clean", "features", "selection", "baseline", "tune", "sensitivity"]
+STEPS = ["clean", "features", "selection", "baseline", "tune", "sensitivity", "stats"]
 
 
 def main():
@@ -33,6 +33,9 @@ def main():
         elif step == "sensitivity":
             from torrefy import sensitivity
             sensitivity.run(quick=args.quick)
+        elif step == "stats":
+            from torrefy import stats
+            stats.run(quick=args.quick)
         print(f"[{step} done in {time.time() - t0:.0f}s]")
 
 

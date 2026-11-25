@@ -1,136 +1,226 @@
 base,feature,base value,base yield,yield -10%,yield +10%,delta -10%,delta +10%
-dataset median,torrefaction_temp,260.0,75.277,88.966,62.999,13.689,-12.278
-dataset median,torrefaction_time_min,30.0,75.277,75.277,75.277,0.0,0.0
-dataset median,volatile_carbon,83.05,75.277,69.286,79.61,-5.991,4.333
-dataset median,fixed_carbon,15.85,75.277,77.006,75.195,1.729,-0.082
-dataset median,ash,0.7,75.277,75.238,75.277,-0.038,0.0
-dataset median,cellulose,45.45,75.277,76.319,77.464,1.042,2.187
-dataset median,hemicellulose,20.2,75.277,75.958,75.432,0.681,0.155
-dataset median,lignin,26.69,75.277,78.68,65.65,3.403,-9.627
-dataset median,higher_heating_value,18.4,75.277,76.442,74.274,1.166,-1.003
-bark,torrefaction_temp,260.0,77.438,88.295,69.039,10.857,-8.399
-bark,torrefaction_time_min,30.0,77.438,77.438,77.438,0.0,0.0
-bark,volatile_carbon,74.85,77.438,76.908,76.97,-0.53,-0.468
-bark,fixed_carbon,23.04,77.438,77.429,77.251,-0.009,-0.188
-bark,ash,2.11,77.438,71.963,77.438,-5.475,0.0
-bark,cellulose,42.0,77.438,76.611,76.251,-0.828,-1.187
-bark,hemicellulose,26.0,77.438,77.496,77.69,0.058,0.252
-bark,lignin,31.0,77.438,76.775,72.919,-0.663,-4.519
-bark,higher_heating_value,20.14,77.438,76.917,77.275,-0.521,-0.163
-eucalyptus,torrefaction_temp,260.0,72.146,87.315,55.237,15.169,-16.908
-eucalyptus,torrefaction_time_min,30.0,72.146,72.146,72.146,0.0,0.0
-eucalyptus,volatile_carbon,81.1,72.146,72.086,83.822,-0.06,11.677
-eucalyptus,fixed_carbon,18.9,72.146,70.818,74.931,-1.327,2.785
-eucalyptus,ash,0.0,72.146,72.146,72.146,0.0,0.0
-eucalyptus,cellulose,56.9,72.146,72.608,72.146,0.462,0.0
-eucalyptus,hemicellulose,18.1,72.146,74.218,72.146,2.073,0.0
-eucalyptus,lignin,25.0,72.146,72.13,69.092,-0.015,-3.054
-eucalyptus,higher_heating_value,18.4,72.146,73.277,71.673,1.132,-0.472
-fir/cypress,torrefaction_temp,260.0,57.518,78.683,41.821,21.165,-15.697
-fir/cypress,torrefaction_time_min,30.0,57.518,57.518,57.518,0.0,0.0
-fir/cypress,volatile_carbon,81.93,57.518,57.997,66.571,0.479,9.053
-fir/cypress,fixed_carbon,17.75,57.518,57.173,64.382,-0.345,6.864
-fir/cypress,ash,0.32,57.518,59.576,57.518,2.058,0.0
-fir/cypress,cellulose,45.45,57.518,58.636,59.065,1.118,1.547
-fir/cypress,hemicellulose,21.76,57.518,57.624,57.518,0.107,0.0
-fir/cypress,lignin,33.56,57.518,60.766,54.339,3.248,-3.179
-fir/cypress,higher_heating_value,18.3,57.518,59.1,57.462,1.582,-0.056
-hardwood,torrefaction_temp,260.0,71.239,83.802,54.817,12.563,-16.422
-hardwood,torrefaction_time_min,30.0,71.239,71.239,71.239,0.0,0.0
-hardwood,volatile_carbon,82.17,71.239,71.612,76.65,0.373,5.412
-hardwood,fixed_carbon,18.42,71.239,69.982,75.262,-1.257,4.023
-hardwood,ash,0.5,71.239,70.993,71.239,-0.246,0.0
-hardwood,cellulose,40.0,71.239,71.307,68.292,0.068,-2.947
-hardwood,hemicellulose,25.0,71.239,71.098,67.754,-0.141,-3.485
-hardwood,lignin,20.0,71.239,67.206,71.491,-4.032,0.252
-hardwood,higher_heating_value,17.994,71.239,76.524,71.799,5.285,0.561
-leucaena,torrefaction_temp,260.0,63.171,84.669,46.214,21.498,-16.956
-leucaena,torrefaction_time_min,30.0,63.171,63.171,63.171,0.0,0.0
-leucaena,volatile_carbon,78.9,63.171,60.752,64.196,-2.418,1.025
-leucaena,fixed_carbon,15.25,63.171,64.068,63.228,0.897,0.057
-leucaena,ash,1.9,63.171,63.241,62.714,0.07,-0.457
-leucaena,cellulose,33.1,63.171,63.423,63.407,0.252,0.236
-leucaena,hemicellulose,31.8,63.171,63.191,63.171,0.02,0.0
-leucaena,lignin,27.1,63.171,67.815,59.983,4.644,-3.188
-leucaena,higher_heating_value,17.93,63.171,69.735,58.865,6.565,-4.306
-logging residue,torrefaction_temp,260.0,69.765,81.264,52.839,11.498,-16.927
-logging residue,torrefaction_time_min,30.0,69.765,69.765,69.765,0.0,0.0
-logging residue,volatile_carbon,79.75,69.765,68.653,79.237,-1.112,9.471
-logging residue,fixed_carbon,18.06,69.765,70.477,75.075,0.711,5.31
-logging residue,ash,2.195,69.765,69.157,69.765,-0.609,0.0
-logging residue,cellulose,41.585,69.765,70.248,69.8,0.483,0.034
-logging residue,hemicellulose,19.125,69.765,70.28,69.535,0.515,-0.23
-logging residue,lignin,26.26,69.765,68.994,66.888,-0.771,-2.877
-logging residue,higher_heating_value,19.745,69.765,71.58,70.504,1.814,0.738
-other wood,torrefaction_temp,260.0,50.676,66.299,41.33,15.623,-9.346
-other wood,torrefaction_time_min,30.0,50.676,50.676,50.676,0.0,0.0
-other wood,volatile_carbon,74.55,50.676,48.769,50.717,-1.907,0.041
-other wood,fixed_carbon,17.51,50.676,52.213,63.827,1.537,13.151
-other wood,ash,2.0,50.676,51.216,59.443,0.54,8.766
-other wood,cellulose,34.5,50.676,52.454,53.312,1.777,2.636
-other wood,hemicellulose,26.5,50.676,52.803,51.611,2.127,0.935
-other wood,lignin,30.0,50.676,58.834,53.356,8.158,2.68
-other wood,higher_heating_value,19.58,50.676,57.246,51.515,6.57,0.839
-pine,torrefaction_temp,260.0,75.396,86.899,65.766,11.503,-9.63
-pine,torrefaction_time_min,30.0,75.396,75.396,75.396,0.0,0.0
-pine,volatile_carbon,83.83,75.396,77.981,86.969,2.586,11.573
-pine,fixed_carbon,15.85,75.396,78.185,75.175,2.79,-0.22
-pine,ash,0.5,75.396,75.183,75.396,-0.213,0.0
-pine,cellulose,48.57,75.396,70.053,74.802,-5.343,-0.594
-pine,hemicellulose,15.19,75.396,70.516,75.349,-4.879,-0.047
-pine,lignin,26.16,75.396,74.986,61.101,-0.41,-14.295
-pine,higher_heating_value,17.3,75.396,76.484,78.42,1.088,3.024
-poplar,torrefaction_temp,260.0,81.526,93.872,73.486,12.346,-8.04
-poplar,torrefaction_time_min,30.0,81.526,81.526,81.526,0.0,0.0
-poplar,volatile_carbon,84.74,81.526,78.441,82.605,-3.085,1.08
-poplar,fixed_carbon,14.7,81.526,82.129,79.428,0.603,-2.098
-poplar,ash,0.56,81.526,81.371,81.583,-0.154,0.057
-poplar,cellulose,45.89,81.526,77.287,81.39,-4.239,-0.135
-poplar,hemicellulose,12.73,81.526,81.548,83.145,0.022,1.619
-poplar,lignin,26.33,81.526,81.59,69.793,0.065,-11.733
-poplar,higher_heating_value,16.29,81.526,81.526,81.15,0.0,-0.375
-rubberwood,torrefaction_temp,260.0,76.929,89.051,65.633,12.122,-11.296
-rubberwood,torrefaction_time_min,30.0,76.929,76.929,76.929,0.0,0.0
-rubberwood,volatile_carbon,83.295,76.929,69.861,84.469,-7.069,7.539
-rubberwood,fixed_carbon,15.15,76.929,77.898,76.5,0.969,-0.429
-rubberwood,ash,1.555,76.929,79.04,76.089,2.11,-0.841
-rubberwood,cellulose,46.36,76.929,74.75,76.907,-2.18,-0.022
-rubberwood,hemicellulose,17.81,76.929,77.658,75.921,0.729,-1.008
-rubberwood,lignin,18.9,76.929,72.058,77.96,-4.871,1.03
-rubberwood,higher_heating_value,19.45,76.929,77.786,76.594,0.857,-0.335
-sawdust,torrefaction_temp,260.0,79.945,92.004,71.708,12.059,-8.237
-sawdust,torrefaction_time_min,30.0,79.945,79.945,79.945,0.0,0.0
-sawdust,volatile_carbon,84.55,79.945,74.935,85.966,-5.01,6.021
-sawdust,fixed_carbon,14.88,79.945,82.607,80.775,2.662,0.83
-sawdust,ash,0.61,79.945,79.952,79.945,0.007,0.0
-sawdust,cellulose,48.57,79.945,74.421,79.099,-5.524,-0.845
-sawdust,hemicellulose,15.19,79.945,75.092,79.756,-4.853,-0.188
-sawdust,lignin,26.16,79.945,79.552,66.538,-0.392,-13.407
-sawdust,higher_heating_value,18.23,79.945,81.672,80.059,1.727,0.114
-spruce,torrefaction_temp,260.0,76.48,94.225,67.251,17.746,-9.228
-spruce,torrefaction_time_min,30.0,76.48,76.48,76.48,0.0,0.0
-spruce,volatile_carbon,85.4,76.48,64.363,73.201,-12.116,-3.278
-spruce,fixed_carbon,14.6,76.48,75.61,73.735,-0.87,-2.744
-spruce,ash,0.31,76.48,75.332,73.124,-1.148,-3.355
-spruce,cellulose,42.0,76.48,75.248,80.178,-1.231,3.698
-spruce,hemicellulose,26.0,76.48,78.201,76.259,1.722,-0.22
-spruce,lignin,31.0,76.48,75.539,71.422,-0.94,-5.058
-spruce,higher_heating_value,19.75,76.48,75.377,74.824,-1.102,-1.655
-spruce stump,torrefaction_temp,260.0,72.857,91.706,63.096,18.849,-9.761
-spruce stump,torrefaction_time_min,30.0,72.857,72.857,72.857,0.0,0.0
-spruce stump,volatile_carbon,86.69,72.857,65.621,71.544,-7.235,-1.313
-spruce stump,fixed_carbon,12.9,72.857,78.635,74.642,5.778,1.785
-spruce stump,ash,0.41,72.857,72.246,72.857,-0.611,0.0
-spruce stump,cellulose,42.0,72.857,71.547,75.445,-1.31,2.589
-spruce stump,hemicellulose,26.0,72.857,73.802,72.429,0.946,-0.428
-spruce stump,lignin,31.0,72.857,71.182,67.93,-1.675,-4.926
-spruce stump,higher_heating_value,19.51,72.857,71.02,71.116,-1.837,-1.741
-wood pellet/chip,torrefaction_temp,260.0,74.291,92.639,59.686,18.349,-14.605
-wood pellet/chip,torrefaction_time_min,30.0,74.291,74.291,74.291,0.0,0.0
-wood pellet/chip,volatile_carbon,83.05,74.291,73.544,75.113,-0.746,0.822
-wood pellet/chip,fixed_carbon,16.3,74.291,73.439,74.404,-0.851,0.114
-wood pellet/chip,ash,2.78,74.291,73.494,74.291,-0.797,0.0
-wood pellet/chip,cellulose,42.0,74.291,74.573,73.434,0.282,-0.856
-wood pellet/chip,hemicellulose,27.0,74.291,74.083,74.291,-0.208,0.0
-wood pellet/chip,lignin,28.0,74.291,73.712,71.361,-0.578,-2.93
-wood pellet/chip,higher_heating_value,16.68,74.291,74.536,71.456,0.245,-2.834
+dataset median,torrefaction_temp,260.0,73.884,82.773,62.59,8.889,-11.295
+dataset median,torrefaction_time_min,30.0,73.884,73.884,72.678,0.0,-1.206
+dataset median,volatile_carbon,83.05,73.884,74.645,72.306,0.761,-1.578
+dataset median,fixed_carbon,15.85,73.884,80.953,74.31,7.069,0.426
+dataset median,ash,0.7,73.884,74.049,73.632,0.164,-0.252
+dataset median,cellulose,45.45,73.884,74.986,72.781,1.102,-1.104
+dataset median,hemicellulose,20.2,73.884,73.908,73.865,0.024,-0.019
+dataset median,lignin,26.69,73.884,73.885,71.762,0.001,-2.122
+dataset median,higher_heating_value,18.4,73.884,74.057,73.87,0.173,-0.014
+dataset median,C,48.67,73.884,73.116,70.701,-0.768,-3.183
+dataset median,H,6.305,73.884,73.698,69.483,-0.186,-4.401
+dataset median,N,0.17,73.884,74.156,73.766,0.272,-0.118
+dataset median,O,44.35,73.884,71.887,72.734,-1.997,-1.15
+dataset median,moisture_content,6.24,73.884,73.756,73.21,-0.128,-0.675
+dataset median,particle_size_mm,4.5,73.884,73.666,73.884,-0.218,0.0
+bark,torrefaction_temp,260.0,74.717,83.736,65.313,9.019,-9.404
+bark,torrefaction_time_min,30.0,74.717,74.717,73.224,0.0,-1.493
+bark,volatile_carbon,74.85,74.717,74.369,73.287,-0.348,-1.43
+bark,fixed_carbon,23.04,74.717,74.587,74.717,-0.13,0.0
+bark,ash,2.11,74.717,73.887,74.749,-0.829,0.032
+bark,cellulose,42.0,74.717,74.394,73.466,-0.323,-1.251
+bark,hemicellulose,26.0,74.717,75.178,73.611,0.461,-1.106
+bark,lignin,31.0,74.717,74.725,73.316,0.008,-1.401
+bark,higher_heating_value,20.14,74.717,73.679,74.514,-1.037,-0.203
+bark,C,49.09,74.717,72.176,72.04,-2.541,-2.677
+bark,H,6.06,74.717,73.662,69.903,-1.055,-4.814
+bark,N,0.45,74.717,74.378,74.717,-0.339,0.0
+bark,O,44.35,74.717,72.714,67.489,-2.003,-7.228
+bark,moisture_content,6.24,74.717,74.751,73.95,0.034,-0.767
+bark,particle_size_mm,35.25,74.717,74.717,74.401,0.0,-0.316
+eucalyptus,torrefaction_temp,260.0,74.198,83.04,62.067,8.842,-12.131
+eucalyptus,torrefaction_time_min,30.0,74.198,74.198,73.578,0.0,-0.619
+eucalyptus,volatile_carbon,81.1,74.198,75.617,72.403,1.419,-1.795
+eucalyptus,fixed_carbon,18.9,74.198,73.693,74.57,-0.505,0.372
+eucalyptus,ash,0.0,74.198,74.198,74.198,0.0,0.0
+eucalyptus,cellulose,56.9,74.198,74.198,74.198,0.001,0.0
+eucalyptus,hemicellulose,18.1,74.198,74.463,74.18,0.266,-0.018
+eucalyptus,lignin,25.0,74.198,74.134,71.155,-0.064,-3.043
+eucalyptus,higher_heating_value,18.4,74.198,72.23,75.502,-1.968,1.305
+eucalyptus,C,50.8,74.198,74.48,70.519,0.282,-3.679
+eucalyptus,H,6.0,74.198,74.502,70.826,0.305,-3.372
+eucalyptus,N,0.05,74.198,74.198,73.959,0.0,-0.239
+eucalyptus,O,44.1,74.198,72.749,73.302,-1.449,-0.896
+eucalyptus,moisture_content,6.15,74.198,74.238,73.977,0.04,-0.221
+eucalyptus,particle_size_mm,18.0,74.198,74.193,74.045,-0.005,-0.153
+fir/cypress,torrefaction_temp,260.0,58.957,73.942,43.296,14.985,-15.662
+fir/cypress,torrefaction_time_min,30.0,58.957,58.957,58.033,0.0,-0.924
+fir/cypress,volatile_carbon,81.93,58.957,60.311,57.437,1.354,-1.521
+fir/cypress,fixed_carbon,17.75,58.957,59.04,59.215,0.083,0.257
+fir/cypress,ash,0.32,58.957,59.46,58.957,0.503,0.0
+fir/cypress,cellulose,45.45,58.957,59.775,59.756,0.818,0.799
+fir/cypress,hemicellulose,21.76,58.957,59.186,59.085,0.229,0.128
+fir/cypress,lignin,33.56,58.957,62.163,54.887,3.206,-4.07
+fir/cypress,higher_heating_value,18.3,58.957,59.174,60.821,0.216,1.864
+fir/cypress,C,49.07,58.957,60.48,55.961,1.523,-2.996
+fir/cypress,H,6.7,58.957,62.745,53.936,3.788,-5.022
+fir/cypress,N,0.09,58.957,58.957,59.233,0.0,0.275
+fir/cypress,O,44.18,58.957,57.158,58.012,-1.799,-0.945
+fir/cypress,moisture_content,6.24,58.957,58.901,58.99,-0.057,0.032
+fir/cypress,particle_size_mm,0.1,58.957,58.957,58.957,0.0,0.0
+hardwood,torrefaction_temp,260.0,73.856,80.56,61.29,6.703,-12.567
+hardwood,torrefaction_time_min,30.0,73.856,73.856,73.095,0.0,-0.761
+hardwood,volatile_carbon,82.17,73.856,74.918,69.148,1.061,-4.708
+hardwood,fixed_carbon,18.42,73.856,73.794,74.026,-0.062,0.169
+hardwood,ash,0.5,73.856,73.556,73.874,-0.3,0.018
+hardwood,cellulose,40.0,73.856,73.916,73.717,0.06,-0.14
+hardwood,hemicellulose,25.0,73.856,74.283,73.17,0.427,-0.687
+hardwood,lignin,20.0,73.856,69.921,73.549,-3.935,-0.307
+hardwood,higher_heating_value,17.994,73.856,75.353,69.072,1.497,-4.785
+hardwood,C,46.35,73.856,73.415,72.344,-0.441,-1.512
+hardwood,H,6.0,73.856,74.127,72.168,0.27,-1.689
+hardwood,N,0.1,73.856,73.774,73.802,-0.082,-0.054
+hardwood,O,47.2,73.856,71.162,73.906,-2.694,0.049
+hardwood,moisture_content,5.4,73.856,73.938,73.578,0.081,-0.278
+hardwood,particle_size_mm,4.1,73.856,73.856,74.115,0.0,0.258
+leucaena,torrefaction_temp,260.0,72.168,83.565,54.688,11.398,-17.479
+leucaena,torrefaction_time_min,30.0,72.168,72.168,70.291,0.0,-1.877
+leucaena,volatile_carbon,78.9,72.168,72.031,65.626,-0.137,-6.541
+leucaena,fixed_carbon,15.25,72.168,70.28,72.283,-1.888,0.115
+leucaena,ash,1.9,72.168,72.084,73.194,-0.084,1.026
+leucaena,cellulose,33.1,72.168,72.168,71.966,0.0,-0.202
+leucaena,hemicellulose,31.8,72.168,72.093,72.168,-0.075,0.0
+leucaena,lignin,27.1,72.168,70.086,69.312,-2.082,-2.856
+leucaena,higher_heating_value,17.93,72.168,73.021,62.932,0.853,-9.236
+leucaena,C,45.82,72.168,72.106,67.759,-0.062,-4.409
+leucaena,H,6.75,72.168,73.755,68.668,1.587,-3.5
+leucaena,N,0.7,72.168,72.124,72.168,-0.043,0.0
+leucaena,O,46.0,72.168,69.822,70.691,-2.345,-1.477
+leucaena,moisture_content,6.24,72.168,72.228,71.898,0.06,-0.27
+leucaena,particle_size_mm,0.15,72.168,72.168,72.168,0.0,0.0
+logging residue,torrefaction_temp,260.0,72.69,81.421,59.585,8.731,-13.105
+logging residue,torrefaction_time_min,30.0,72.69,72.69,71.546,0.0,-1.144
+logging residue,volatile_carbon,79.75,72.69,73.123,70.907,0.433,-1.783
+logging residue,fixed_carbon,18.06,72.69,72.894,73.205,0.204,0.515
+logging residue,ash,2.195,72.69,72.465,72.627,-0.225,-0.063
+logging residue,cellulose,41.585,72.69,72.59,72.379,-0.1,-0.311
+logging residue,hemicellulose,19.125,72.69,72.768,72.669,0.078,-0.021
+logging residue,lignin,26.26,72.69,72.489,71.437,-0.201,-1.253
+logging residue,higher_heating_value,19.745,72.69,74.54,72.601,1.85,-0.089
+logging residue,C,47.945,72.69,71.28,71.153,-1.41,-1.537
+logging residue,H,6.225,72.69,72.433,66.925,-0.257,-5.765
+logging residue,N,0.585,72.69,72.69,72.69,0.0,0.0
+logging residue,O,44.775,72.69,69.897,68.232,-2.793,-4.458
+logging residue,moisture_content,6.24,72.69,72.706,71.815,0.016,-0.875
+logging residue,particle_size_mm,50.0,72.69,72.69,72.35,0.0,-0.34
+other wood,torrefaction_temp,260.0,49.864,53.596,42.627,3.732,-7.237
+other wood,torrefaction_time_min,30.0,49.864,49.864,48.117,0.0,-1.747
+other wood,volatile_carbon,74.55,49.864,49.529,50.981,-0.335,1.117
+other wood,fixed_carbon,17.51,49.864,50.623,50.819,0.759,0.955
+other wood,ash,2.0,49.864,50.106,51.332,0.242,1.468
+other wood,cellulose,34.5,49.864,49.973,51.318,0.109,1.454
+other wood,hemicellulose,26.5,49.864,52.791,51.065,2.927,1.201
+other wood,lignin,30.0,49.864,55.459,50.326,5.595,0.462
+other wood,higher_heating_value,19.58,49.864,61.812,50.841,11.948,0.977
+other wood,C,46.31,49.864,50.964,52.882,1.1,3.018
+other wood,H,6.38,49.864,52.932,49.119,3.068,-0.745
+other wood,N,0.35,49.864,50.451,51.894,0.587,2.03
+other wood,O,46.91,49.864,58.406,50.104,8.542,0.24
+other wood,moisture_content,6.5,49.864,50.546,50.163,0.682,0.299
+other wood,particle_size_mm,0.45,49.864,49.864,52.306,0.0,2.443
+pine,torrefaction_temp,260.0,69.23,79.598,59.971,10.368,-9.259
+pine,torrefaction_time_min,30.0,69.23,69.23,68.191,0.0,-1.039
+pine,volatile_carbon,83.83,69.23,74.085,69.756,4.855,0.525
+pine,fixed_carbon,15.85,69.23,79.247,69.398,10.017,0.168
+pine,ash,0.5,69.23,68.591,69.239,-0.639,0.009
+pine,cellulose,48.57,69.23,69.486,69.07,0.256,-0.16
+pine,hemicellulose,15.19,69.23,68.493,69.139,-0.737,-0.091
+pine,lignin,26.16,69.23,68.438,66.326,-0.792,-2.904
+pine,higher_heating_value,17.3,69.23,68.844,71.762,-0.386,2.532
+pine,C,48.62,69.23,68.868,65.765,-0.362,-3.466
+pine,H,6.64,69.23,70.545,63.099,1.315,-6.132
+pine,N,0.13,69.23,69.426,69.237,0.196,0.006
+pine,O,44.46,69.23,66.459,67.997,-2.771,-1.233
+pine,moisture_content,6.4,69.23,69.318,69.023,0.088,-0.208
+pine,particle_size_mm,2.0,69.23,69.228,69.23,-0.002,0.0
+poplar,torrefaction_temp,260.0,77.999,86.243,68.347,8.244,-9.652
+poplar,torrefaction_time_min,30.0,77.999,77.999,77.261,0.0,-0.738
+poplar,volatile_carbon,84.74,77.999,79.357,77.979,1.358,-0.021
+poplar,fixed_carbon,14.7,77.999,78.634,68.973,0.635,-9.026
+poplar,ash,0.56,77.999,78.019,78.062,0.02,0.063
+poplar,cellulose,45.89,77.999,76.789,77.672,-1.21,-0.327
+poplar,hemicellulose,12.73,77.999,77.972,78.479,-0.027,0.48
+poplar,lignin,26.33,77.999,77.274,75.321,-0.725,-2.678
+poplar,higher_heating_value,16.29,77.999,77.915,77.705,-0.084,-0.294
+poplar,C,46.61,77.999,76.896,76.292,-1.103,-1.708
+poplar,H,6.32,77.999,76.762,74.353,-1.237,-3.646
+poplar,N,0.28,77.999,78.321,77.748,0.322,-0.251
+poplar,O,46.79,77.999,77.488,77.568,-0.511,-0.432
+poplar,moisture_content,6.24,77.999,78.219,77.155,0.22,-0.844
+poplar,particle_size_mm,1.7,77.999,77.999,78.008,0.0,0.009
+rubberwood,torrefaction_temp,260.0,66.512,80.465,54.874,13.953,-11.638
+rubberwood,torrefaction_time_min,30.0,66.512,66.512,65.714,0.0,-0.797
+rubberwood,volatile_carbon,83.295,66.512,69.164,68.282,2.653,1.77
+rubberwood,fixed_carbon,15.15,66.512,77.631,66.182,11.119,-0.33
+rubberwood,ash,1.555,66.512,66.848,65.815,0.337,-0.697
+rubberwood,cellulose,46.36,66.512,66.682,66.334,0.171,-0.178
+rubberwood,hemicellulose,17.81,66.512,66.61,65.944,0.098,-0.568
+rubberwood,lignin,18.9,66.512,65.768,69.556,-0.744,3.044
+rubberwood,higher_heating_value,19.45,66.512,65.8,66.384,-0.712,-0.128
+rubberwood,C,48.67,66.512,66.137,65.312,-0.374,-1.2
+rubberwood,H,6.165,66.512,65.894,67.664,-0.617,1.152
+rubberwood,N,0.09,66.512,66.512,66.572,0.0,0.06
+rubberwood,O,43.48,66.512,66.09,67.371,-0.422,0.859
+rubberwood,moisture_content,4.6,66.512,66.654,66.487,0.142,-0.024
+rubberwood,particle_size_mm,6.0,66.512,66.512,66.512,0.0,0.0
+sawdust,torrefaction_temp,260.0,67.771,80.302,58.785,12.531,-8.985
+sawdust,torrefaction_time_min,30.0,67.771,67.771,67.056,0.0,-0.715
+sawdust,volatile_carbon,84.55,67.771,72.643,69.733,4.873,1.962
+sawdust,fixed_carbon,14.88,67.771,79.119,67.686,11.349,-0.085
+sawdust,ash,0.61,67.771,67.702,67.597,-0.068,-0.173
+sawdust,cellulose,48.57,67.771,67.38,67.426,-0.391,-0.345
+sawdust,hemicellulose,15.19,67.771,67.021,67.519,-0.75,-0.252
+sawdust,lignin,26.16,67.771,67.042,64.544,-0.729,-3.227
+sawdust,higher_heating_value,18.23,67.771,68.0,73.635,0.23,5.864
+sawdust,C,49.65,67.771,69.09,65.231,1.319,-2.54
+sawdust,H,6.29,67.771,66.317,65.282,-1.453,-2.489
+sawdust,N,0.14,67.771,67.883,67.839,0.112,0.069
+sawdust,O,43.12,67.771,67.614,68.669,-0.156,0.899
+sawdust,moisture_content,4.55,67.771,67.542,67.843,-0.228,0.073
+sawdust,particle_size_mm,8.0,67.771,67.728,67.631,-0.043,-0.139
+spruce,torrefaction_temp,260.0,82.548,89.208,72.257,6.66,-10.291
+spruce,torrefaction_time_min,30.0,82.548,82.548,81.135,0.0,-1.413
+spruce,volatile_carbon,85.4,82.548,77.411,82.506,-5.137,-0.042
+spruce,fixed_carbon,14.6,82.548,82.377,72.903,-0.171,-9.645
+spruce,ash,0.31,82.548,82.776,81.905,0.227,-0.643
+spruce,cellulose,42.0,82.548,82.199,83.336,-0.35,0.788
+spruce,hemicellulose,26.0,82.548,83.125,80.8,0.577,-1.748
+spruce,lignin,31.0,82.548,82.937,80.071,0.388,-2.477
+spruce,higher_heating_value,19.75,82.548,77.114,82.034,-5.435,-0.514
+spruce,C,48.78,82.548,78.513,79.437,-4.035,-3.112
+spruce,H,6.27,82.548,80.915,76.361,-1.633,-6.188
+spruce,N,0.14,82.548,82.413,82.616,-0.135,0.068
+spruce,O,44.73,82.548,79.649,76.844,-2.899,-5.705
+spruce,moisture_content,5.42,82.548,82.891,82.454,0.342,-0.094
+spruce,particle_size_mm,20.0,82.548,82.608,82.548,0.06,0.0
+spruce stump,torrefaction_temp,260.0,75.134,85.514,63.119,10.381,-12.014
+spruce stump,torrefaction_time_min,30.0,75.134,75.134,74.023,0.0,-1.111
+spruce stump,volatile_carbon,86.69,75.134,71.046,75.101,-4.087,-0.033
+spruce stump,fixed_carbon,12.9,75.134,74.97,75.786,-0.163,0.653
+spruce stump,ash,0.41,75.134,75.015,75.134,-0.118,0.0
+spruce stump,cellulose,42.0,75.134,74.777,76.779,-0.357,1.645
+spruce stump,hemicellulose,26.0,75.134,75.847,73.5,0.713,-1.633
+spruce stump,lignin,31.0,75.134,75.688,72.861,0.555,-2.272
+spruce stump,higher_heating_value,19.51,75.134,72.314,74.356,-2.82,-0.778
+spruce stump,C,47.38,75.134,72.983,73.399,-2.15,-1.735
+spruce stump,H,6.49,75.134,75.771,68.327,0.638,-6.807
+spruce stump,N,0.11,75.134,75.162,75.314,0.028,0.181
+spruce stump,O,45.99,75.134,74.198,70.698,-0.936,-4.436
+spruce stump,moisture_content,6.24,75.134,75.354,74.922,0.22,-0.211
+spruce stump,particle_size_mm,70.0,75.134,75.134,75.134,0.0,0.0
+wood pellet/chip,torrefaction_temp,260.0,76.552,87.745,61.3,11.194,-15.252
+wood pellet/chip,torrefaction_time_min,30.0,76.552,76.552,75.111,0.0,-1.441
+wood pellet/chip,volatile_carbon,83.05,76.552,77.029,70.28,0.477,-6.271
+wood pellet/chip,fixed_carbon,16.3,76.552,75.355,76.22,-1.196,-0.332
+wood pellet/chip,ash,2.78,76.552,76.1,76.458,-0.452,-0.094
+wood pellet/chip,cellulose,42.0,76.552,76.482,73.577,-0.07,-2.974
+wood pellet/chip,hemicellulose,27.0,76.552,75.319,76.497,-1.232,-0.055
+wood pellet/chip,lignin,28.0,76.552,74.401,75.009,-2.151,-1.542
+wood pellet/chip,higher_heating_value,16.68,76.552,76.671,74.03,0.12,-2.521
+wood pellet/chip,C,48.42,76.552,77.342,70.975,0.791,-5.576
+wood pellet/chip,H,6.1,76.552,76.581,76.611,0.03,0.06
+wood pellet/chip,N,0.36,76.552,76.407,76.059,-0.145,-0.493
+wood pellet/chip,O,44.28,76.552,75.082,73.453,-1.469,-3.098
+wood pellet/chip,moisture_content,8.9,76.552,76.552,76.552,0.0,0.0
+wood pellet/chip,particle_size_mm,6.0,76.552,76.552,76.552,0.0,0.0

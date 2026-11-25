@@ -1,4 +1,6 @@
 """Statistics for the paper: model comparison tests, conformal prediction intervals, learning curve."""
+import json
+
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
@@ -7,7 +9,9 @@ from sklearn.base import clone
 from sklearn.model_selection import GroupKFold
 
 from . import config as C
-from . import evaluate
+from . import data, evaluate, models, tuning
+
+UQ_MODELS = ["TabPFN", "CatBoost"]  # best overall, and best monotone-constrained (used for sensitivity)
 
 
 def corrected_ttest(a: np.ndarray, b: np.ndarray, n_train: int, n_test: int) -> tuple[float, float]:
@@ -57,7 +61,7 @@ def _inner_residuals(model, X, y, groups, scheme) -> np.ndarray:
     return res
 
 
-def conformal_coverage(model, X, y, groups, alpha: float = 0.1) -> pd.DataFrame:
+def conformal_coverage(model, X, y, groups, alpha: float = 0.1, n_jobs: int = -1) -> pd.DataFrame:
     """Coverage of 1-alpha conformal intervals (prediction ± quantile of out-of-fold |residuals|), with the
     residuals calibrated either on random inner folds or on feedstock-grouped inner folds, evaluated on
     random and feedstock-grouped outer folds. Shows whether intervals hold for unseen feedstocks."""
@@ -71,7 +75,7 @@ def conformal_coverage(model, X, y, groups, alpha: float = 0.1) -> pd.DataFrame:
         pred = clone(model).fit(Xtr, ytr).predict(X.iloc[te])
         return outer_scheme, calib, (np.abs(y.iloc[te] - pred) <= q).sum(), len(te), q
 
-    out = Parallel(n_jobs=-1)(delayed(task)(o, c, tr, te) for o, splits in outer.items()
+    out = Parallel(n_jobs=n_jobs)(delayed(task)(o, c, tr, te) for o, splits in outer.items()
                               for c in ["random", "group"] for tr, te in splits)
     df = pd.DataFrame(out, columns=["evaluated on", "calibrated on", "covered", "n", "half-width"])
     res = df.groupby(["evaluated on", "calibrated on"]).agg(covered=("covered", "sum"), n=("n", "sum"),
@@ -81,7 +85,8 @@ def conformal_coverage(model, X, y, groups, alpha: float = 0.1) -> pd.DataFrame:
     return res.round(3)
 
 
-def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40), repeats: int = 5) -> pd.DataFrame:
+def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40), repeats: int = 5,
+                   n_jobs: int = -1) -> pd.DataFrame:
     """Held-out-feedstock accuracy vs number of feedstock series available for training."""
     outer = list(GroupKFold(n_splits=C.N_SPLITS, shuffle=True, random_state=C.SEED).split(X, groups=groups))
 
@@ -98,6 +103,60 @@ def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40), repe
         pred = pd.concat(preds)
         return {"series": size, "repeat": rep, **evaluate.metrics(y.loc[pred.index], pred)}
 
-    rows = [r for r in Parallel(n_jobs=-1)(delayed(task)(s, r) for s in sizes for r in range(repeats)) if r]
+    rows = [r for r in Parallel(n_jobs=n_jobs)(delayed(task)(s, r) for s in sizes for r in range(repeats)) if r]
     df = pd.DataFrame(rows)
     return df.groupby("series").agg(R2=("R2", "mean"), R2_sd=("R2", "std"), RMSE=("RMSE", "mean")).reset_index().round(4)
+
+
+def best_methods() -> pd.Series:
+    """Each model's method with the best nested random-CV R2 (default for untuned models, stack for stacking)."""
+    c = pd.read_csv(C.RESULTS / "tuning_comparison.csv")
+    return c.sort_values("CV R2", ascending=False).groupby("model")["method"].first()
+
+
+def build(name: str, method: str):
+    """The model as tuned on the 80 % training split (tuned_params.json); untuned models as defined."""
+    params = json.loads((C.RESULTS / "tuned_params.json").read_text())
+    if name == "Stacking":
+        return tuning.make_stack(params["Stacking"]["stack"])
+    p = params.get(name, {}).get(method, {}) if method != "default" else {}
+    return models.make(name, **tuning.decode(name, p))
+
+
+def _uq_job(name: str, method: str, n_jobs: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    df = data.load_clean()
+    X, y, g = data.xyg(df)
+    model = build(name, method)
+    cov = conformal_coverage(model, X, y, g, n_jobs=n_jobs).assign(model=name)
+    lc = learning_curve(model, X, y, g, n_jobs=n_jobs).assign(model=name)
+    return cov, lc
+
+
+def run(quick: bool = False) -> None:
+    n = len(data.load_clean())
+    nested = pd.read_csv(C.RESULTS / "tuning_nested.csv")
+    methods = best_methods()
+    out = C.RESULTS
+    # Paired comparison on the nested outer folds (each model with its best search method).
+    for scheme in ["random", "group"]:
+        folds = {m: nested[(nested["model"] == m) & (nested["method"] == meth) & (nested["outer"] == scheme)]
+                 .sort_values("fold")["R2"].to_numpy() for m, meth in methods.items()}
+        res = compare(folds, n)
+        res.round(4).to_csv(out / f"model_comparison_{scheme}.csv", index=False)
+        print(f"\n{scheme} outer folds: Friedman p = {res.attrs['friedman p']:.2g}, "
+              f"Nemenyi CD = {res.attrs['nemenyi CD']:.2f} ranks")
+        print(res.round(3).to_string(index=False))
+
+    covs, lcs = [], []
+    for name in UQ_MODELS:
+        if name in models.NEEDS_TORCH:
+            with models.fresh_pool(1) as pool:
+                cov, lc = pool.submit(_uq_job, name, methods[name], 1).result()
+        else:
+            cov, lc = _uq_job(name, methods[name], -1)
+        covs.append(cov)
+        lcs.append(lc)
+        print(cov.to_string(index=False))
+        print(lc.to_string(index=False))
+    pd.concat(covs).to_csv(out / "conformal_coverage.csv", index=False)
+    pd.concat(lcs).to_csv(out / "learning_curve.csv", index=False)
