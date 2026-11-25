@@ -65,6 +65,18 @@ def summarise(scores: pd.DataFrame, prefix: str) -> dict:
     return out
 
 
+def _baseline_one(label, name, feats, X_tr, y_tr, X_te, y_te, X, y, g, rsplits):
+    model = models.make(name, features=feats)
+    fitted = clone(model).fit(X_tr[feats], y_tr)
+    row = {"Model": label, "Train R2": r2_score(y_tr, fitted.predict(X_tr[feats]))}
+    row.update({f"Test {k}": v for k, v in metrics(y_te, fitted.predict(X_te[feats])).items()})
+    row.update(summarise(cross_validate(model, X[feats], y, rsplits), "CV"))
+    row.update(summarise(grouped_cv(model, X[feats], y, g), "GroupCV"))
+    pred = [pd.DataFrame({"Model": label, "set": "train", "actual": y_tr, "predicted": fitted.predict(X_tr[feats])}),
+            pd.DataFrame({"Model": label, "set": "test", "actual": y_te, "predicted": fitted.predict(X_te[feats])})]
+    return row, pred
+
+
 def run_baseline() -> pd.DataFrame:
     df = data.load_clean()
     train, test = holdout(df)
@@ -76,18 +88,15 @@ def run_baseline() -> pd.DataFrame:
     candidates = [(name, name, C.FEATURES) for name in models.MODEL_NAMES]
     candidates.append(("LightGBM (T, t only)", "LightGBM", C.PROCESS_ONLY))
     rows, preds = [], []
+    pool = models.fresh_pool(1)
     for label, name, feats in candidates:
-        model = models.make(name, features=feats)
-        fitted = clone(model).fit(X_tr[feats], y_tr)
-        row = {"Model": label, "Train R2": r2_score(y_tr, fitted.predict(X_tr[feats]))}
-        row.update({f"Test {k}": v for k, v in metrics(y_te, fitted.predict(X_te[feats])).items()})
-        row.update(summarise(cross_validate(model, X[feats], y, rsplits), "CV"))
-        row.update(summarise(grouped_cv(model, X[feats], y, g), "GroupCV"))
+        args = (label, name, feats, X_tr, y_tr, X_te, y_te, X, y, g, rsplits)
+        row, pred = pool.submit(_baseline_one, *args).result() if name in models.NEEDS_TORCH else _baseline_one(*args)
         rows.append(row)
-        preds.append(pd.DataFrame({"Model": label, "set": "train", "actual": y_tr, "predicted": fitted.predict(X_tr[feats])}))
-        preds.append(pd.DataFrame({"Model": label, "set": "test", "actual": y_te, "predicted": fitted.predict(X_te[feats])}))
+        preds += pred
         print(f"{label:<21} test R2 {row['Test R2']:.3f} | CV R2 {row['CV R2']:.3f}±{row['CV R2 sd']:.3f} "
               f"| GroupCV R2 {row['GroupCV R2']:.3f}±{row['GroupCV R2 sd']:.3f}", flush=True)
+    pool.shutdown()
 
     res = pd.DataFrame(rows).sort_values("CV R2", ascending=False).round(4)
     res.to_csv(C.RESULTS / "baseline_metrics.csv", index=False)

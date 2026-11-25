@@ -13,6 +13,8 @@ import optuna
 import pandas as pd
 from joblib import Parallel, delayed
 from sklearn.base import clone
+from sklearn.ensemble import StackingRegressor
+from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import GroupKFold, ParameterGrid, cross_val_score
 from sklearn.utils import check_random_state
 
@@ -69,8 +71,29 @@ SPACES = {
         "learning_rate_init": ("float", 1e-4, 1e-2, True, [1e-3, 1e-2]),
         "activation": ("cat", ["relu", "tanh"], None, False, ["relu", "tanh"]),
     },
+    "CatBoost": {
+        "iterations": ("int", 200, 1500, False, [300, 1000]),
+        "learning_rate": ("float", 0.01, 0.2, True, [0.03, 0.1]),
+        "depth": ("int", 3, 8, False, [4, 6]),
+        "l2_leaf_reg": ("float", 0.5, 30.0, True, [1.0, 10.0]),
+        "random_strength": ("float", 0.1, 10.0, True, [0.5, 5.0]),
+    },
+    "HistGB": {
+        "max_iter": ("int", 100, 1500, False, [300, 1000]),
+        "learning_rate": ("float", 0.01, 0.2, True, [0.03, 0.1]),
+        "max_leaf_nodes": ("int", 7, 63, False, [15, 31]),
+        "min_samples_leaf": ("int", 2, 40, False, [5, 20]),
+        "l2_regularization": ("float", 1e-3, 10.0, True, [0.01, 1.0]),
+    },
+    "KNN": {
+        "n_neighbors": ("int", 2, 20, False, [3, 5, 8, 12]),
+        "weights": ("cat", ["uniform", "distance"], None, False, ["uniform", "distance"]),
+        "p": ("cat", [1, 2], None, False, [1, 2]),
+    },
 }
 TUNED_MODELS = list(SPACES)
+# Scored with their own fitting (GP: marginal likelihood; TabPFN: pretrained), no hyperparameter search.
+UNTUNED_MODELS = ["GP", "TabPFN"]
 METHODS = ["grid", "random", "optuna"]
 PARALLEL_MODELS = {"RF", "ExtraTrees", "XGBoost", "LightGBM"}
 
@@ -82,7 +105,24 @@ def decode(name: str, params: dict) -> dict:
         params["hidden_layer_sizes"] = tuple(int(n) for n in params["hidden_layer_sizes"].split("-"))
     if name in PARALLEL_MODELS:
         params["n_jobs"] = 1  # parallelism is across CV tasks instead
+    if name == "CatBoost":
+        params["thread_count"] = 1
     return params
+
+
+def make_stack(base_params: dict) -> StackingRegressor:
+    """Stacking of config.STACK_BASES with the given tuned params; Ridge meta-learner on 5-fold OOF predictions."""
+    bases = [(n, models.make(n, **decode(n, base_params[n]))) for n in C.STACK_BASES]
+    return StackingRegressor(bases, final_estimator=RidgeCV(alphas=np.logspace(-3, 3, 13)), cv=evaluate.kfold(), n_jobs=1)
+
+
+def _stack_task(scheme, fold, tr, te, X, y, base_params):
+    model = make_stack(base_params).fit(X.iloc[tr], y.iloc[tr])
+    row = {"model": "Stacking", "method": "stack", "outer": scheme, "fold": fold}
+    pred = model.predict(X.iloc[te])
+    row.update(evaluate.metrics(y.iloc[te], pred))
+    row["_pred"] = pd.Series(pred, index=X.index[te])
+    return row
 
 
 def _grid(name: str) -> list[dict]:
@@ -175,7 +215,8 @@ def _final_task(name, method, X_tr, y_tr, X_te, y_te, budget):
 
 def run(quick: bool = False) -> pd.DataFrame:
     budget = 4 if quick else None
-    names = ["LightGBM", "SVR"] if quick else TUNED_MODELS
+    names = ["LightGBM", "SVR"] + C.STACK_BASES if quick else TUNED_MODELS
+    names = list(dict.fromkeys(names))
     df = data.load_clean()
     X, y, g = data.xyg(df)
     outer = {
@@ -194,11 +235,30 @@ def run(quick: bool = False) -> pd.DataFrame:
     print(f"{len(tasks)} nested-CV tasks + {len(finals)} final searches on {len(names)} models", flush=True)
 
     out = Parallel(n_jobs=-1, verbose=5)(tasks + finals)
-    nested = pd.DataFrame(out[:len(tasks)])
+    # Untuned models. TabPFN loads ~0.9 GB of weights per worker, so only two workers.
+    jobs = [(n, s, f, tr, te, X, y) for n in UNTUNED_MODELS for s, splits in outer.items()
+            for f, (tr, te) in enumerate(splits)]
+    untuned = Parallel(n_jobs=-1)(delayed(_default_task)(*j) for j in jobs if j[0] not in models.NEEDS_TORCH)
+    with models.fresh_pool(2) as pool:  # PyTorch models never share a process with LightGBM & co.
+        untuned += [f.result() for f in [pool.submit(_default_task, *j) for j in jobs if j[0] in models.NEEDS_TORCH]]
+    nested = pd.DataFrame(out[:len(tasks)] + untuned)
     final_rows = [r for r, _ in out[len(tasks):]]
     params = {}
     for r, p in out[len(tasks):]:
         params.setdefault(r["model"], {})[r["method"]] = p
+
+    # Stacking per outer fold, each base learner using the Optuna params tuned on that same fold.
+    fold_params = {(r["outer"], r["fold"], r["model"]): json.loads(r["params"])
+                   for _, r in nested[nested["method"] == "optuna"].iterrows()}
+    stacks = [delayed(_stack_task)(s, f, tr, te, X, y, {n: fold_params[(s, f, n)] for n in C.STACK_BASES})
+              for s, splits in outer.items() for f, (tr, te) in enumerate(splits)]
+    nested = pd.concat([nested, pd.DataFrame(Parallel(n_jobs=-1)(stacks))], ignore_index=True)
+    stack_params = {n: params[n]["optuna"] for n in C.STACK_BASES}
+    stack = make_stack(stack_params).fit(X_tr, y_tr)
+    final_rows.append({"model": "Stacking", "method": "stack",
+                       **{f"Test {k}": v for k, v in evaluate.metrics(y_te, stack.predict(X_te)).items()},
+                       "Train R2": evaluate.metrics(y_tr, stack.predict(X_tr))["R2"]})
+    params["Stacking"] = {"stack": stack_params}
 
     suffix = "_quick" if quick else ""
     nested.drop(columns="_pred").to_csv(C.RESULTS / f"tuning_nested{suffix}.csv", index=False)
@@ -236,8 +296,10 @@ def default_vs_tuned(comparison: pd.DataFrame) -> pd.DataFrame:
     """Per model: default vs best tuning method (by nested random-CV R2), on the same outer folds."""
     rows = []
     for name, g in comparison.groupby("model"):
+        if not ((g["method"] == "default").any() and g["method"].isin(METHODS).any()):
+            continue  # untuned models and stacking have nothing to compare
         default = g[g["method"] == "default"].iloc[0]
-        tuned = g[g["method"] != "default"].sort_values("CV R2", ascending=False).iloc[0]
+        tuned = g[g["method"].isin(METHODS)].sort_values("CV R2", ascending=False).iloc[0]
         rows.append({
             "model": name, "best method": tuned["method"],
             "default CV R2": default["CV R2"], "tuned CV R2": tuned["CV R2"],

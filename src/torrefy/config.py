@@ -17,7 +17,7 @@ GROUP = "feedstock_id"  # identical-composition sample; unit for GroupKFold
 
 # Inputs listed in the proposal: process conditions, proximate analysis,
 # lignocellulosic composition and HHV.
-FEATURES = [
+PROPOSAL_FEATURES = [
     "torrefaction_temp",
     "torrefaction_time_min",
     "volatile_carbon",
@@ -28,6 +28,9 @@ FEATURES = [
     "lignin",
     "higher_heating_value",
 ]
+# Model inputs: the proposal's plus ultimate analysis, moisture and particle size. Best on both CV schemes
+# once missing values are left to models that handle them (results/imputation_study.csv, "pool (15)").
+FEATURES = PROPOSAL_FEATURES + ["C", "H", "N", "O", "moisture_content", "particle_size_mm"]
 
 FEATURE_LABELS = {
     "torrefaction_temp": "Temperature (°C)",
@@ -39,6 +42,12 @@ FEATURE_LABELS = {
     "hemicellulose": "Hemicellulose (%)",
     "lignin": "Lignin (%)",
     "higher_heating_value": "HHV (MJ/kg)",
+    "C": "Carbon (%)",
+    "H": "Hydrogen (%)",
+    "N": "Nitrogen (%)",
+    "O": "Oxygen (%)",
+    "moisture_content": "Moisture (%)",
+    "particle_size_mm": "Particle size (mm)",
     "log_time": "log10 residence time",
     "severity": "Severity log10 R0",
     "log_particle": "log10 particle size",
@@ -47,11 +56,18 @@ FEATURE_LABELS = {
 
 # Yield can only fall as temperature, time or severity rise (used for monotone constraints).
 DECREASING = {"torrefaction_temp", "torrefaction_time_min", "log_time", "severity"}
-# Constrained by default where it costs ~nothing in accuracy (see results/feature_study.csv);
+# Boosting models are constrained by default (costs ~nothing in accuracy, results/feature_study.csv);
 # sklearn's constrained RF/ExtraTrees lose too much (CV R2 0.73 -> 0.60).
-MONOTONE_BY_DEFAULT = {"LightGBM", "XGBoost"}
+MONOTONE_BY_DEFAULT = {"LightGBM", "XGBoost", "CatBoost", "HistGB"}
 # Reference model for unseen feedstocks: best grouped-CV result in the feature study.
 PROCESS_ONLY = ["torrefaction_temp", "torrefaction_time_min"]
+
+# Missing values: "auto" leaves NaN for models that handle it natively and uses the median otherwise.
+# Native handling beat median/KNN/MICE/missForest on both CV schemes (results/imputation_study.csv).
+IMPUTER = "auto"
+
+# Stacking base learners, fixed in advance (one per family) rather than picked from results.
+STACK_BASES = ["GBR", "XGBoost", "ExtraTrees", "CatBoost"]
 
 # Feedstocks that are not forest residues (dropped).
 NON_FOREST = r"bamboo|laminaria|corn"
