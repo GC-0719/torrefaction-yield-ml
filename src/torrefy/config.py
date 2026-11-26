@@ -3,6 +3,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_CSV = ROOT / "data" / "raw" / "forest_biomass.csv"
+# Runs extracted from published tables (docs/literature/), same columns plus source_doi/source_table/notes.
+ADDITIONS_CSV = ROOT / "data" / "raw" / "literature_additions.csv"
+USE_ADDITIONS = True  # False reproduces the original-data study (results/original_data/)
 CLEAN_CSV = ROOT / "data" / "processed" / "forest_clean.csv"
 RESULTS = ROOT / "results"
 FIGURES = RESULTS / "figures"

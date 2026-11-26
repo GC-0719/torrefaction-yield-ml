@@ -85,7 +85,7 @@ def conformal_coverage(model, X, y, groups, alpha: float = 0.1, n_jobs: int = -1
     return res.round(3)
 
 
-def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40), repeats: int = 5,
+def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40, 45), repeats: int = 5,
                    n_jobs: int = -1) -> pd.DataFrame:
     """Held-out-feedstock accuracy vs number of feedstock series available for training."""
     outer = list(GroupKFold(n_splits=C.N_SPLITS, shuffle=True, random_state=C.SEED).split(X, groups=groups))
@@ -160,3 +160,54 @@ def run(quick: bool = False) -> None:
         print(lc.to_string(index=False))
     pd.concat(covs).to_csv(out / "conformal_coverage.csv", index=False)
     pd.concat(lcs).to_csv(out / "learning_curve.csv", index=False)
+
+
+# Does the extra literature data help? Default settings, so the comparison doesn't depend on tuning.
+EFFECT_MODELS = [("TabPFN", "TabPFN", C.FEATURES), ("CatBoost", "CatBoost", C.FEATURES),
+                 ("ExtraTrees", "ExtraTrees", C.FEATURES), ("GBR", "GBR", C.FEATURES),
+                 ("LightGBM (T, t only)", "LightGBM", C.PROCESS_ONLY)]
+
+
+def _effect_job(label: str, name: str, feats: list[str]) -> list[dict]:
+    """(1) Held-out original feedstocks, trained with and without the literature additions (same folds, same
+    test rows, so the two numbers are directly comparable; 'original only' reproduces the original study's
+    GroupCV). (2) External validation: trained on all original series, tested on the new series."""
+    df = data.load_clean()
+    X, y = df[feats], df[C.TARGET]
+    orig = (df["source"] == "original").to_numpy()
+    Xo, yo, go, Xa, ya = X[orig], y[orig], df.loc[orig, C.GROUP], X[~orig], y[~orig]
+    model = models.make(name, features=feats)
+    rows = []
+    for seed in evaluate.GROUP_SEEDS:
+        oof = {"original only": np.empty(len(yo)), "original + additions": np.empty(len(yo))}
+        for tr, te in GroupKFold(n_splits=C.N_SPLITS, shuffle=True, random_state=seed).split(Xo, groups=go):
+            for setting, (Xtr, ytr) in {"original only": (Xo.iloc[tr], yo.iloc[tr]),
+                                        "original + additions": (pd.concat([Xo.iloc[tr], Xa]),
+                                                                 pd.concat([yo.iloc[tr], ya]))}.items():
+                oof[setting][te] = clone(model).fit(Xtr, ytr).predict(Xo.iloc[te])
+        rows += [{"model": label, "test": "held-out original feedstocks", "trained on": s, "seed": seed,
+                  **evaluate.metrics(yo, p)} for s, p in oof.items()]
+    pred = clone(model).fit(Xo, yo).predict(Xa)
+    rows.append({"model": label, "test": "new literature feedstocks (external)", "trained on": "original only",
+                 "seed": 0, **evaluate.metrics(ya, pred)})
+    return rows
+
+
+def run_data_effect() -> pd.DataFrame:
+    df = data.load_clean()
+    if "source" not in df or (df["source"] == "original").all():
+        print("no literature additions in the clean data; skipped")
+        return pd.DataFrame()
+    rows = []
+    for label, name, feats in EFFECT_MODELS:
+        if name in models.NEEDS_TORCH:
+            with models.fresh_pool(1) as pool:
+                rows += pool.submit(_effect_job, label, name, feats).result()
+        else:
+            rows += _effect_job(label, name, feats)
+    res = (pd.DataFrame(rows).groupby(["test", "model", "trained on"], sort=False)
+           .agg(R2=("R2", "mean"), R2_sd=("R2", "std"), RMSE=("RMSE", "mean"), MAE=("MAE", "mean"))
+           .reset_index().round(4))
+    res.to_csv(C.RESULTS / "data_effect.csv", index=False)
+    print(res.to_string(index=False))
+    return res

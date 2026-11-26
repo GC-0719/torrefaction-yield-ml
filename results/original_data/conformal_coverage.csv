@@ -1,0 +1,9 @@
+evaluated on,calibrated on,covered,n,half_width,coverage,target,model
+group,group,278,309,22.545,0.9,0.9,TabPFN
+group,random,168,309,7.54,0.544,0.9,TabPFN
+random,group,309,309,22.042,1.0,0.9,TabPFN
+random,random,287,309,8.008,0.929,0.9,TabPFN
+group,group,281,309,23.109,0.909,0.9,CatBoost
+group,random,157,309,8.455,0.508,0.9,CatBoost
+random,group,305,309,22.157,0.987,0.9,CatBoost
+random,random,285,309,9.667,0.922,0.9,CatBoost

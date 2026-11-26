@@ -33,20 +33,25 @@ SPECIES = [
 
 
 def _species(name: str) -> str:
-    name = name.lower()
+    name = name.lower().replace("incl. bark", "")  # "poplar chips incl. bark" is poplar
     for pattern, label in SPECIES:
         if re.search(pattern, name):
             return label
     return "other wood"
 
 
-def load_raw() -> pd.DataFrame:
-    return pd.read_csv(C.RAW_CSV, encoding="utf-8", encoding_errors="replace")
+def load_raw(additions: bool = C.USE_ADDITIONS) -> pd.DataFrame:
+    """The original dataset, plus the literature additions when `additions` (tagged in `source`)."""
+    df = pd.read_csv(C.RAW_CSV, encoding="utf-8", encoding_errors="replace").assign(source="original")
+    if additions:
+        extra = pd.read_csv(C.ADDITIONS_CSV).assign(source="literature additions")
+        df = pd.concat([df, extra], ignore_index=True)
+    return df
 
 
 def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     """Return the cleaned table and a human-readable log of every change."""
-    log = [f"raw rows: {len(df)}"]
+    log = [f"raw rows: {len(df)}" + (f" ({df['source'].value_counts().to_dict()})" if "source" in df else "")]
     df = df.drop(columns=df.columns[0]).copy()
     df["biomass"] = df["biomass"].str.strip()
 
@@ -73,8 +78,8 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
                f"(raw-feedstock references / pyrolysis): {out_temp.sum()}")
     df = df[~out_temp]
 
-    no_time = df["torrefaction_time_min"].isna()
-    log.append(f"dropped rows without residence time (TGA ramps, no hold time): {no_time.sum()}")
+    no_time = ~(df["torrefaction_time_min"] > 0)
+    log.append(f"dropped rows without a hold time (missing, or 0 min = ramp only): {no_time.sum()}")
     df = df[~no_time]
 
     # HHV reported in GJ/kg in a few sources.
@@ -130,6 +135,9 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     dupes = df.duplicated(subset=C.FEATURES + [C.TARGET])
     df = df[~dupes].reset_index(drop=True)
     log.append(f"dropped duplicate modelling rows (same inputs and yield): {dupes.sum()}")
+    if "source" in df:
+        log.append(f"final rows by source: {df['source'].value_counts().to_dict()}; series by source: "
+                   f"{df.groupby('source')[C.GROUP].nunique().to_dict()}")
     log.append(f"final rows: {len(df)}; feedstock samples: {df[C.GROUP].nunique()}; "
                f"species groups: {df['feedstock_species'].nunique()}")
     return df, log
@@ -137,7 +145,7 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
 def add_features(df: pd.DataFrame) -> None:
     """Row-wise engineered features (no fitting, so no leakage)."""
-    df["log_time"] = np.log10(df["torrefaction_time_min"])
+    df["log_time"] = np.log10(df["torrefaction_time_min"].where(df["torrefaction_time_min"] > 0))
     # Overend-Chornet severity: log10 R0 = log10(t * exp((T - 100) / 14.75)), t in min, T in °C.
     df["severity"] = df["log_time"] + (df["torrefaction_temp"] - 100) / 14.75 / np.log(10)
     df["log_particle"] = np.log10(df["particle_size_mm"].where(df["particle_size_mm"] > 0))

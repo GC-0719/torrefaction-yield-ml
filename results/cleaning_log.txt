@@ -1,16 +1,17 @@
-raw rows: 428
+raw rows: 557 ({'original': 428, 'literature additions': 129})
 cellulose: parsed ['51.21�'] -> [np.float64(51.21)]
 S: parsed ['<0.05'] -> [np.float64(0.05)]
 dropped exact duplicate rows: 23
 dropped non-forest rows: 20 ['Bamboo', 'Corn Straw', 'Laminaria Japonica', 'Malaysian bamboo']
 dropped rows with temperature missing or outside 150-350 °C (raw-feedstock references / pyrolysis): 20
-dropped rows without residence time (TGA ramps, no hold time): 26
+dropped rows without a hold time (missing, or 0 min = ramp only): 30
 higher_heating_value: converted 14 values from GJ/kg to MJ/kg
 dropped product-property twin rows (same series, conditions and yield): 24
 series with varying feedstock proximate/HHV made constant: 13 -> ['Chestnut (4 rows)', 'Chinese fir (14 rows)', 'Eucalyptus globulus shaving (16 rows)', 'Eucalyptus globulus shaving (2 rows)', 'Hardwood (oak and birch) (3 rows)', 'Hardwood pellets (TOC) (6 rows)', 'Pine (27 rows)', 'Pinewood (5 rows)', 'Rubber wood (9 rows)', 'Softwood (spruce, pine and larch) (3 rows)', 'Norway spruce(stem) (10 rows)', 'Wood pellet( Yeongdong) (12 rows)', 'Wood pellet(Pinus radiata) (21 rows)']
 lignin > 45 % set missing: 8
 cellulose+hemicellulose+lignin > 105 % set missing: 0
-H < 3 % set missing: 6; N > 3 % set missing: 6
+H < 3 % set missing: 6; N > 3 % set missing: 30
 volatile matter derived as 100 - FC - ash: 159
 dropped duplicate modelling rows (same inputs and yield): 6
-final rows: 309; feedstock samples: 51; species groups: 14
+final rows by source: {'original': 309, 'literature additions': 125}; series by source: {'literature additions': 11, 'original': 51}
+final rows: 434; feedstock samples: 62; species groups: 15

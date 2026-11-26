@@ -1,9 +1,9 @@
 correlation,n,MAE,bias,NRMSE,obs sd
-C from proximate (Parikh 2007),258,2.402,-1.181,1.126,3.042
-H from proximate (Parikh 2007),252,0.518,-0.384,1.316,0.5
-O from proximate (Parikh 2007),252,2.348,0.183,1.212,2.888
-O by difference,278,1.2,-0.881,0.823,2.862
-HHV from ultimate (Channiwala 2002),278,1.536,1.376,1.705,1.294
-HHV from proximate (Parikh 2005),266,1.28,-0.168,1.17,1.285
-"FC from C,H (inverse Parikh)",258,14.201,-5.354,5.609,3.368
-"VM from C,H (inverse Parikh)",252,19.01,11.39,5.475,4.486
+C from proximate (Parikh 2007),371,2.393,-0.385,1.163,2.723
+H from proximate (Parikh 2007),365,0.6,-0.507,1.502,0.472
+O from proximate (Parikh 2007),365,2.025,-0.039,1.212,2.523
+O by difference,391,1.108,-0.54,0.828,2.523
+HHV from ultimate (Channiwala 2002),383,1.481,1.314,1.549,1.334
+HHV from proximate (Parikh 2005),383,1.44,0.116,1.295,1.314
+"FC from C,H (inverse Parikh)",371,18.596,-12.276,5.587,4.169
+"VM from C,H (inverse Parikh)",365,24.347,19.059,6.325,4.709

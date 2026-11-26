@@ -21,7 +21,7 @@ crashes LightGBM/XGBoost/CatBoost in the same process, so the pipeline runs TabP
 ## Run
 
 ```bash
-uv run python run_pipeline.py all          # clean → features → selection → baseline → tune → sensitivity → stats
+uv run python run_pipeline.py all          # clean → features → selection → baseline → tune → sensitivity → stats → data_effect
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/report.ipynb
 ```
 
@@ -37,6 +37,7 @@ Steps can be run on their own, e.g. `uv run python run_pipeline.py clean baselin
 | `tune` | ~45 min | `results/tuning_comparison.csv`, `tuning_nested.csv`, `tuned_params.json`, `tuned_holdout.csv`, `default_vs_tuned.csv` |
 | `sensitivity` | ~10 s | `results/best_model.joblib`, `shap_*.csv`, `sobol_*.csv`, `oat_sensitivity.csv`, `pdp_*.csv` |
 | `stats` | ~7 min | `results/model_comparison_{random,group}.csv`, `conformal_coverage.csv`, `learning_curve.csv` |
+| `data_effect` | ~5 min | `results/data_effect.csv` (value of the literature additions; external validation on the new series) |
 
 The imputation study is run on its own (`uv run python -c "from torrefy import impute; impute.run_study()"`, ~15 min)
 and writes `results/imputation_{study,masking,formulas}.csv`.
@@ -58,7 +59,8 @@ lignocellulosic composition in wt %, HHV MJ/kg). Missing composition values are 
 ## Layout
 
 ```
-data/raw/                  original literature dataset (unchanged)
+data/raw/                  original dataset (unchanged) + literature_additions.csv (runs extracted from published tables)
+docs/literature/           literature review, review matrix, verified references, extraction script
 data/processed/            cleaned modelling table
 src/torrefy/config.py      paths, seed, features, CV settings
 src/torrefy/data.py        cleaning rules (every change is logged)
@@ -74,6 +76,14 @@ predict.py                 predictions from the saved best model
 notebooks/report.ipynb     figures and tables for the write-up
 ```
 
+## Data
+
+`data/raw/forest_biomass.csv` is the original compiled dataset (309 runs, 51 feedstock series after cleaning).
+`data/raw/literature_additions.csv` adds 129 runs from 7 open-access papers (11 new series; 125 runs after cleaning),
+each row with its source DOI, table and extraction notes; no values were digitised from figures. Both pass through the same
+cleaning rules, and a `source` column keeps them apart. Set `USE_ADDITIONS = False` in `config.py` to reproduce the
+original-data study; its results are kept in `results/original_data/`.
+
 ## Methodological notes
 
 - **Leak-free preprocessing.** Imputation and the Yeo-Johnson transform are inside the model pipeline, so they are
@@ -82,12 +92,13 @@ notebooks/report.ipynb     figures and tables for the write-up
 - **Two CV schemes.** *Random CV* shuffles runs, so a feedstock's other runs are in training: it measures prediction
   at new conditions for studied feedstocks. *Feedstock held out* (GroupKFold over feedstock series) measures
   prediction for unseen feedstocks. Both are reported everywhere; the second is much lower (see `feature_study.csv`).
-- **Missing values.** Boosting models and TabPFN handle missing inputs natively (best in the imputation study);
+- **Missing values.** Boosting models and TabPFN handle missing inputs natively (best for unseen feedstocks on the
+  original 309 runs, tied with the median on the merged data);
   other models use median imputation fit inside each fold. Published correlations (Parikh, Channiwala) were scored
   against measured values and found worse than the mean for these feedstocks, so only exact fills are applied.
 - **Monotone constraints.** LightGBM, XGBoost, CatBoost and HistGB are constrained so predicted yield cannot rise with temperature or
   residence time. Sensitivity analysis uses the best constrained model (TabPFN and unconstrained GBR score
   higher, but their partial dependence is not guaranteed to be physical).
 - **Data cleaning** (details in `results/cleaning_log.txt`): non-forest feedstocks dropped; raw-feedstock reference
-  rows, >350 °C pyrolysis rows and ramp-only runs dropped; HHV values in GJ/kg converted; torrefied-product proximate/HHV
+  rows, >350 °C pyrolysis rows and ramp-only runs (no or 0-min hold) dropped; HHV values in GJ/kg converted; torrefied-product proximate/HHV
   values that had been entered as feedstock properties removed (duplicate rows) or replaced by the series' raw values.

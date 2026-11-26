@@ -1,0 +1,19 @@
+
+===== data_effect =====
+                                test                model           trained on     R2  R2_sd    RMSE     MAE
+        held-out original feedstocks               TabPFN        original only 0.3682 0.0198 13.3639  9.4635
+        held-out original feedstocks               TabPFN original + additions 0.3758 0.0121 13.2839  9.4656
+new literature feedstocks (external)               TabPFN        original only 0.2647    NaN 14.7089 12.5043
+        held-out original feedstocks             CatBoost        original only 0.3175 0.1114 13.8614 10.6033
+        held-out original feedstocks             CatBoost original + additions 0.3978 0.0668 13.0354  9.8482
+new literature feedstocks (external)             CatBoost        original only 0.1774    NaN 15.5576 13.0251
+        held-out original feedstocks           ExtraTrees        original only 0.3081 0.0235 13.9853  9.8531
+        held-out original feedstocks           ExtraTrees original + additions 0.3280 0.0189 13.7829  9.6657
+new literature feedstocks (external)           ExtraTrees        original only 0.3712    NaN 13.6016 11.3997
+        held-out original feedstocks                  GBR        original only 0.1714 0.0429 15.3029 10.6239
+        held-out original feedstocks                  GBR original + additions 0.2270 0.0343 14.7807 10.5496
+new literature feedstocks (external)                  GBR        original only 0.4309    NaN 12.9399 10.7535
+        held-out original feedstocks LightGBM (T, t only)        original only 0.3115 0.0381 13.9486 10.1368
+        held-out original feedstocks LightGBM (T, t only) original + additions 0.3092 0.0156 13.9751  9.9993
+new literature feedstocks (external) LightGBM (T, t only)        original only 0.3299    NaN 14.0413 11.9956
+[data_effect done in 162s]
