@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+# OS / editor / tool output
+.DS_Store
+.ipynb_checkpoints/
+catboost_info/
+.pytest_cache/
+
+# Smoke-test and notebook-execution output
+results/*_quick*
+results/report_log.txt

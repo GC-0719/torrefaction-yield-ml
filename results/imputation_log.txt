@@ -1115,61 +1115,61 @@ volatile_carbon       0.971   1.175  0.844       0.816
   warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/impute/_iterative.py:867: ConvergenceWarning: [IterativeImputer] Early stopping criterion not reached.
   warnings.warn(
- literature fills    imputer     features    model  CV R2  CV RMSE  CV MAE  GroupCV R2  GroupCV RMSE
-             True       none    pool (15)  XGBoost 0.8772   5.8050  3.8866      0.3745       13.4830
-             True     median    pool (15)  XGBoost 0.8760   5.8304  3.9201      0.3614       13.6247
-            False     median    pool (15)  XGBoost 0.8751   5.8504  3.9280      0.3648       13.5856
-            False       none    pool (15)  XGBoost 0.8732   5.8990  3.9347      0.3768       13.4552
-             True       mice    pool (15)  XGBoost 0.8706   5.9964  4.0637      0.2873       14.3881
-            False       mice    pool (15)  XGBoost 0.8667   6.0709  4.1075      0.3264       13.9856
-             True       none    pool (15) LightGBM 0.8653   6.1440  4.3085      0.3485       13.7585
-            False missforest    pool (15)  XGBoost 0.8617   6.1630  4.1555      0.3452       13.7961
-            False       none    pool (15) LightGBM 0.8609   6.2428  4.3183      0.3643       13.5927
-             True        knn    pool (15)  XGBoost 0.8606   6.2037  4.1722      0.3631       13.6022
-             True     median    pool (15) LightGBM 0.8604   6.2468  4.3985      0.3664       13.5702
-            False     median    pool (15) LightGBM 0.8601   6.2513  4.3736      0.3684       13.5495
-             True missforest    pool (15)  XGBoost 0.8594   6.2359  4.2299      0.3435       13.8107
-            False        knn    pool (15)  XGBoost 0.8590   6.2325  4.1708      0.3568       13.6723
-            False     median proposal (9)  XGBoost 0.8581   6.2681  4.3581      0.4200       12.9785
-             True     median proposal (9)  XGBoost 0.8581   6.2681  4.3581      0.4200       12.9785
-             True       mice    pool (15) LightGBM 0.8575   6.3263  4.3703      0.2748       14.5107
-             True       none proposal (9)  XGBoost 0.8569   6.3057  4.3829      0.3856       13.3600
-            False       none proposal (9)  XGBoost 0.8569   6.3057  4.3829      0.3856       13.3600
-            False       mice    pool (15) LightGBM 0.8551   6.3784  4.4283      0.3078       14.1783
-             True missforest    pool (15) LightGBM 0.8548   6.3781  4.5184      0.3006       14.2540
-            False missforest    pool (15) LightGBM 0.8520   6.4349  4.4879      0.2929       14.3318
-             True        knn    pool (15) LightGBM 0.8505   6.4551  4.4954      0.3020       14.2357
-            False        knn    pool (15) LightGBM 0.8503   6.4581  4.4892      0.3201       14.0425
-             True       mice proposal (9)  XGBoost 0.8453   6.5514  4.5259      0.3782       13.4401
-            False       mice proposal (9)  XGBoost 0.8453   6.5514  4.5259      0.3782       13.4401
-            False missforest proposal (9)  XGBoost 0.8430   6.6027  4.6126      0.3186       14.0647
-             True missforest proposal (9)  XGBoost 0.8430   6.6027  4.6126      0.3186       14.0647
-            False       mice proposal (9) LightGBM 0.8340   6.8095  4.8901      0.3373       13.8700
-             True       mice proposal (9) LightGBM 0.8340   6.8095  4.8901      0.3373       13.8700
-             True        knn proposal (9)  XGBoost 0.8315   6.8427  4.7414      0.3316       13.9356
-            False        knn proposal (9)  XGBoost 0.8315   6.8427  4.7414      0.3316       13.9356
-            False       none proposal (9) LightGBM 0.8312   6.8748  4.9724      0.4065       13.1339
-             True       none proposal (9) LightGBM 0.8312   6.8748  4.9724      0.4065       13.1339
-             True missforest proposal (9) LightGBM 0.8291   6.9222  5.0367      0.2890       14.3573
-            False     median proposal (9) LightGBM 0.8291   6.9208  5.0002      0.3966       13.2427
-             True     median proposal (9) LightGBM 0.8291   6.9208  5.0002      0.3966       13.2427
-            False missforest proposal (9) LightGBM 0.8291   6.9222  5.0367      0.2890       14.3573
-             True     median    pool (15)      GBR 0.8271   6.9675  5.0449      0.3711       13.5197
-            False     median    pool (15)      GBR 0.8240   7.0245  5.0515      0.3628       13.6094
-            False missforest    pool (15)      GBR 0.8224   7.0707  5.1282      0.3329       13.9216
-            False       mice    pool (15)      GBR 0.8215   7.0850  5.1094      0.3402       13.8451
-             True        knn    pool (15)      GBR 0.8211   7.0979  5.1814      0.3686       13.5476
-             True        knn proposal (9) LightGBM 0.8186   7.1277  5.1498      0.3607       13.6308
-            False        knn    pool (15)      GBR 0.8186   7.1463  5.2338      0.3954       13.2550
-            False        knn proposal (9) LightGBM 0.8186   7.1277  5.1498      0.3607       13.6308
-             True       mice    pool (15)      GBR 0.8183   7.1355  5.1690      0.3078       14.1822
-             True missforest    pool (15)      GBR 0.8183   7.1435  5.2073      0.3474       13.7698
-             True     median proposal (9)      GBR 0.8100   7.2992  5.3252      0.3878       13.3338
-            False     median proposal (9)      GBR 0.8100   7.2992  5.3252      0.3878       13.3338
-             True       mice proposal (9)      GBR 0.8058   7.3971  5.3931      0.3446       13.7863
-            False       mice proposal (9)      GBR 0.8058   7.3971  5.3931      0.3446       13.7863
-            False missforest proposal (9)      GBR 0.7970   7.5555  5.4746      0.3346       13.8980
-             True missforest proposal (9)      GBR 0.7970   7.5555  5.4746      0.3346       13.8980
-            False        knn proposal (9)      GBR 0.7911   7.6609  5.6056      0.3723       13.4998
-             True        knn proposal (9)      GBR 0.7911   7.6609  5.6056      0.3723       13.4998
+ literature fills    imputer     features    model  CV R2   CV R  CV RMSE  CV MAE  GroupCV R2  GroupCV R  GroupCV RMSE  GroupCV MAE  GroupCV MBE
+             True       none    pool (15)  XGBoost 0.8772 0.9384   5.8050  3.8866      0.3745     0.6547       13.4830       9.7041      -0.0205
+             True     median    pool (15)  XGBoost 0.8760 0.9377   5.8304  3.9201      0.3614     0.6380       13.6247       9.6185       0.0210
+            False     median    pool (15)  XGBoost 0.8751 0.9375   5.8504  3.9280      0.3648     0.6391       13.5856       9.5862       0.3247
+            False       none    pool (15)  XGBoost 0.8732 0.9363   5.8990  3.9347      0.3768     0.6548       13.4552       9.6527       0.0888
+             True       mice    pool (15)  XGBoost 0.8706 0.9350   5.9964  4.0637      0.2873     0.6043       14.3881      10.5670      -0.9718
+            False       mice    pool (15)  XGBoost 0.8667 0.9332   6.0709  4.1075      0.3264     0.6191       13.9856      10.0505      -0.3964
+             True       none    pool (15) LightGBM 0.8653 0.9318   6.1440  4.3085      0.3485     0.6319       13.7585      10.2020       0.3175
+            False missforest    pool (15)  XGBoost 0.8617 0.9302   6.1630  4.1555      0.3452     0.6333       13.7961       9.8268      -0.3152
+            False       none    pool (15) LightGBM 0.8609 0.9296   6.2428  4.3183      0.3643     0.6426       13.5927      10.1541       0.1985
+             True        knn    pool (15)  XGBoost 0.8606 0.9296   6.2037  4.1722      0.3631     0.6412       13.6022       9.6721      -0.2116
+             True     median    pool (15) LightGBM 0.8604 0.9296   6.2468  4.3985      0.3664     0.6458       13.5702       9.8492       0.1250
+            False     median    pool (15) LightGBM 0.8601 0.9296   6.2513  4.3736      0.3684     0.6484       13.5495       9.8254       0.1997
+             True missforest    pool (15)  XGBoost 0.8594 0.9287   6.2359  4.2299      0.3435     0.6328       13.8107       9.9529      -0.3183
+            False        knn    pool (15)  XGBoost 0.8590 0.9290   6.2325  4.1708      0.3568     0.6317       13.6723       9.8213      -0.0579
+            False     median proposal (9)  XGBoost 0.8581 0.9290   6.2681  4.3581      0.4200     0.6850       12.9785       9.3253      -1.1266
+             True     median proposal (9)  XGBoost 0.8581 0.9290   6.2681  4.3581      0.4200     0.6850       12.9785       9.3253      -1.1266
+             True       mice    pool (15) LightGBM 0.8575 0.9281   6.3263  4.3703      0.2748     0.6023       14.5107      10.7468      -0.4585
+             True       none proposal (9)  XGBoost 0.8569 0.9287   6.3057  4.3829      0.3856     0.6805       13.3600       9.5975      -1.1566
+            False       none proposal (9)  XGBoost 0.8569 0.9287   6.3057  4.3829      0.3856     0.6805       13.3600       9.5975      -1.1566
+            False       mice    pool (15) LightGBM 0.8551 0.9273   6.3784  4.4283      0.3078     0.6151       14.1783      10.4380      -0.4212
+             True missforest    pool (15) LightGBM 0.8548 0.9266   6.3781  4.5184      0.3006     0.6134       14.2540      10.3601       0.0670
+            False missforest    pool (15) LightGBM 0.8520 0.9250   6.4349  4.4879      0.2929     0.6188       14.3318      10.4870      -0.1809
+             True        knn    pool (15) LightGBM 0.8505 0.9240   6.4551  4.4954      0.3020     0.6217       14.2357      10.4264      -0.3712
+            False        knn    pool (15) LightGBM 0.8503 0.9241   6.4581  4.4892      0.3201     0.6305       14.0425      10.3562      -0.2048
+             True       mice proposal (9)  XGBoost 0.8453 0.9227   6.5514  4.5259      0.3782     0.6492       13.4401       9.6821      -0.7484
+            False       mice proposal (9)  XGBoost 0.8453 0.9227   6.5514  4.5259      0.3782     0.6492       13.4401       9.6821      -0.7484
+            False missforest proposal (9)  XGBoost 0.8430 0.9214   6.6027  4.6126      0.3186     0.6357       14.0647      10.3054      -1.7767
+             True missforest proposal (9)  XGBoost 0.8430 0.9214   6.6027  4.6126      0.3186     0.6357       14.0647      10.3054      -1.7767
+            False       mice proposal (9) LightGBM 0.8340 0.9161   6.8095  4.8901      0.3373     0.6430       13.8700       9.9867      -0.8023
+             True       mice proposal (9) LightGBM 0.8340 0.9161   6.8095  4.8901      0.3373     0.6430       13.8700       9.9867      -0.8023
+             True        knn proposal (9)  XGBoost 0.8315 0.9155   6.8427  4.7414      0.3316     0.6452       13.9356      10.1235      -0.7054
+            False        knn proposal (9)  XGBoost 0.8315 0.9155   6.8427  4.7414      0.3316     0.6452       13.9356      10.1235      -0.7054
+            False       none proposal (9) LightGBM 0.8312 0.9144   6.8748  4.9724      0.4065     0.6825       13.1339       9.4932      -0.7715
+             True       none proposal (9) LightGBM 0.8312 0.9144   6.8748  4.9724      0.4065     0.6825       13.1339       9.4932      -0.7715
+             True missforest proposal (9) LightGBM 0.8291 0.9137   6.9222  5.0367      0.2890     0.6208       14.3573      10.5760      -1.3232
+            False     median proposal (9) LightGBM 0.8291 0.9133   6.9208  5.0002      0.3966     0.6705       13.2427       9.4538      -0.4118
+             True     median proposal (9) LightGBM 0.8291 0.9133   6.9208  5.0002      0.3966     0.6705       13.2427       9.4538      -0.4118
+            False missforest proposal (9) LightGBM 0.8291 0.9137   6.9222  5.0367      0.2890     0.6208       14.3573      10.5760      -1.3232
+             True     median    pool (15)      GBR 0.8271 0.9140   6.9675  5.0449      0.3711     0.6313       13.5197       9.5955       0.5687
+            False     median    pool (15)      GBR 0.8240 0.9121   7.0245  5.0515      0.3628     0.6267       13.6094       9.6255       0.8234
+            False missforest    pool (15)      GBR 0.8224 0.9114   7.0707  5.1282      0.3329     0.6090       13.9216       9.9412       0.4767
+            False       mice    pool (15)      GBR 0.8215 0.9109   7.0850  5.1094      0.3402     0.6101       13.8451      10.0837      -0.0300
+             True        knn    pool (15)      GBR 0.8211 0.9099   7.0979  5.1814      0.3686     0.6374       13.5476       9.6936       0.3048
+             True        knn proposal (9) LightGBM 0.8186 0.9080   7.1277  5.1498      0.3607     0.6607       13.6308       9.8148      -0.6348
+            False        knn    pool (15)      GBR 0.8186 0.9084   7.1463  5.2338      0.3954     0.6465       13.2550       9.4090       0.7713
+            False        knn proposal (9) LightGBM 0.8186 0.9080   7.1277  5.1498      0.3607     0.6607       13.6308       9.8148      -0.6348
+             True       mice    pool (15)      GBR 0.8183 0.9096   7.1355  5.1690      0.3078     0.5970       14.1822      10.3857      -0.3658
+             True missforest    pool (15)      GBR 0.8183 0.9092   7.1435  5.2073      0.3474     0.6159       13.7698       9.8723       0.4329
+             True     median proposal (9)      GBR 0.8100 0.9035   7.2992  5.3252      0.3878     0.6495       13.3338       9.4737      -0.0506
+            False     median proposal (9)      GBR 0.8100 0.9035   7.2992  5.3252      0.3878     0.6495       13.3338       9.4737      -0.0506
+             True       mice proposal (9)      GBR 0.8058 0.9012   7.3971  5.3931      0.3446     0.6207       13.7863       9.9143      -0.1314
+            False       mice proposal (9)      GBR 0.8058 0.9012   7.3971  5.3931      0.3446     0.6207       13.7863       9.9143      -0.1314
+            False missforest proposal (9)      GBR 0.7970 0.8966   7.5555  5.4746      0.3346     0.6203       13.8980      10.1788      -0.7487
+             True missforest proposal (9)      GBR 0.7970 0.8966   7.5555  5.4746      0.3346     0.6203       13.8980      10.1788      -0.7487
+            False        knn proposal (9)      GBR 0.7911 0.8926   7.6609  5.6056      0.3723     0.6412       13.4998       9.6404       0.3952
+             True        knn proposal (9)      GBR 0.7911 0.8926   7.6609  5.6056      0.3723     0.6412       13.4998       9.6404       0.3952
 impute exit 0

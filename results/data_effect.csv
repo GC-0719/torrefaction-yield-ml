@@ -1,16 +1,16 @@
-test,model,trained on,R2,R2_sd,RMSE,MAE
-held-out original feedstocks,TabPFN,original only,0.3682,0.0198,13.3639,9.4635
-held-out original feedstocks,TabPFN,original + additions,0.3758,0.0121,13.2839,9.4656
-new literature feedstocks (external),TabPFN,original only,0.2647,,14.7089,12.5043
-held-out original feedstocks,CatBoost,original only,0.3175,0.1114,13.8614,10.6033
-held-out original feedstocks,CatBoost,original + additions,0.3978,0.0668,13.0354,9.8482
-new literature feedstocks (external),CatBoost,original only,0.1774,,15.5576,13.0251
-held-out original feedstocks,ExtraTrees,original only,0.3081,0.0235,13.9853,9.8531
-held-out original feedstocks,ExtraTrees,original + additions,0.328,0.0189,13.7829,9.6657
-new literature feedstocks (external),ExtraTrees,original only,0.3712,,13.6016,11.3997
-held-out original feedstocks,GBR,original only,0.1714,0.0429,15.3029,10.6239
-held-out original feedstocks,GBR,original + additions,0.227,0.0343,14.7807,10.5496
-new literature feedstocks (external),GBR,original only,0.4309,,12.9399,10.7535
-held-out original feedstocks,"LightGBM (T, t only)",original only,0.3115,0.0381,13.9486,10.1368
-held-out original feedstocks,"LightGBM (T, t only)",original + additions,0.3092,0.0156,13.9751,9.9993
-new literature feedstocks (external),"LightGBM (T, t only)",original only,0.3299,,14.0413,11.9956
+test,model,trained on,R2,R2_sd,R,RMSE,MAE,MBE
+held-out original feedstocks,TabPFN,original only,0.3682,0.0198,0.6125,13.3639,9.4635,0.3949
+held-out original feedstocks,TabPFN,original + additions,0.3758,0.0121,0.6159,13.2839,9.4656,0.3011
+new literature feedstocks (external),TabPFN,original only,0.2647,,0.6567,14.7089,12.5043,-6.8416
+held-out original feedstocks,CatBoost,original only,0.3175,0.1114,0.607,13.8614,10.6033,-3.2498
+held-out original feedstocks,CatBoost,original + additions,0.3978,0.0668,0.6523,13.0354,9.8482,-2.4704
+new literature feedstocks (external),CatBoost,original only,0.1774,,0.7429,15.5576,13.0251,-10.3319
+held-out original feedstocks,ExtraTrees,original only,0.3081,0.0235,0.5702,13.9853,9.8531,0.1275
+held-out original feedstocks,ExtraTrees,original + additions,0.328,0.0189,0.5798,13.7829,9.6657,0.1393
+new literature feedstocks (external),ExtraTrees,original only,0.3712,,0.6997,13.6016,11.3997,-5.855
+held-out original feedstocks,GBR,original only,0.1714,0.0429,0.5091,15.3029,10.6239,0.4178
+held-out original feedstocks,GBR,original + additions,0.227,0.0343,0.5381,14.7807,10.5496,0.6399
+new literature feedstocks (external),GBR,original only,0.4309,,0.7794,12.9399,10.7535,-7.1529
+held-out original feedstocks,"LightGBM (T, t only)",original only,0.3115,0.0381,0.5695,13.9486,10.1368,0.1559
+held-out original feedstocks,"LightGBM (T, t only)",original + additions,0.3092,0.0156,0.5651,13.9751,9.9993,1.3766
+new literature feedstocks (external),"LightGBM (T, t only)",original only,0.3299,,0.5954,14.0413,11.9956,-2.6877

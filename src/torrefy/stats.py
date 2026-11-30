@@ -105,7 +105,8 @@ def learning_curve(model, X, y, groups, sizes=(10, 15, 20, 25, 30, 35, 40, 45), 
 
     rows = [r for r in Parallel(n_jobs=n_jobs)(delayed(task)(s, r) for s in sizes for r in range(repeats)) if r]
     df = pd.DataFrame(rows)
-    return df.groupby("series").agg(R2=("R2", "mean"), R2_sd=("R2", "std"), RMSE=("RMSE", "mean")).reset_index().round(4)
+    return df.groupby("series").agg(R2=("R2", "mean"), R2_sd=("R2", "std"), R=("R", "mean"), RMSE=("RMSE", "mean"),
+                                       MAE=("MAE", "mean"), MBE=("MBE", "mean")).reset_index().round(4)
 
 
 def best_methods() -> pd.Series:
@@ -206,7 +207,8 @@ def run_data_effect() -> pd.DataFrame:
         else:
             rows += _effect_job(label, name, feats)
     res = (pd.DataFrame(rows).groupby(["test", "model", "trained on"], sort=False)
-           .agg(R2=("R2", "mean"), R2_sd=("R2", "std"), RMSE=("RMSE", "mean"), MAE=("MAE", "mean"))
+           .agg(R2=("R2", "mean"), R2_sd=("R2", "std"), R=("R", "mean"), RMSE=("RMSE", "mean"),
+                MAE=("MAE", "mean"), MBE=("MBE", "mean"))
            .reset_index().round(4))
     res.to_csv(C.RESULTS / "data_effect.csv", index=False)
     print(res.to_string(index=False))

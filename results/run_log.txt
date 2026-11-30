@@ -54,7 +54,7 @@ teammate_report        LightGBM       GroupCV R2 0.374 RMSE 13.48 | CV R2 0.871
 teammate_report        LightGBM mono  GroupCV R2 0.345 RMSE 13.80 | CV R2 0.850
 teammate_report        XGBoost mono   GroupCV R2 0.356 RMSE 13.68 | CV R2 0.870
 teammate_report        RF mono        GroupCV R2 0.421 RMSE 12.97 | CV R2 0.629
-[features done in 900s]
+[features done in 1141s]
 
 ===== selection =====
 scheme  k  inner R2  outer R2  outer RMSE
@@ -88,7 +88,7 @@ random 12    0.8408    0.8544      6.5046
 random 13    0.8401    0.8538      6.5193
 random 14    0.8391    0.8569      6.4502
 random 15    0.8325    0.8483      6.6413
-[selection done in 67s]
+[selection done in 85s]
 
 ===== baseline =====
 RF                    test R2 0.716 | CV R2 0.796±0.064 | GroupCV R2 0.401±0.018
@@ -223,15 +223,15 @@ KNN                   test R2 0.446 | CV R2 0.581±0.081 | GroupCV R2 -0.062±0.
 TabPFN                test R2 0.909 | CV R2 0.933±0.026 | GroupCV R2 0.404±0.005
 Ridge                 test R2 0.430 | CV R2 0.420±0.099 | GroupCV R2 0.077±0.063
 LightGBM (T, t only)  test R2 0.365 | CV R2 0.393±0.105 | GroupCV R2 0.353±0.024
-[baseline done in 354s]
+[baseline done in 694s]
 
 ===== tune =====
 400 nested-CV tasks + 30 final searches on 10 models
 [Parallel(n_jobs=-1)]: Using backend LokyBackend with 10 concurrent workers.
-[Parallel(n_jobs=-1)]: Done  52 out of 430 | elapsed:  9.0min
-[Parallel(n_jobs=-1)]: Done 142 out of 430 | elapsed: 23.6min
-[Parallel(n_jobs=-1)]: Done 268 out of 430 | elapsed: 51.4min
-[Parallel(n_jobs=-1)]: Done 430 out of 430 | elapsed: 63.4min finished
+[Parallel(n_jobs=-1)]: Done  52 out of 430 | elapsed:  8.8min
+[Parallel(n_jobs=-1)]: Done 142 out of 430 | elapsed: 24.5min
+[Parallel(n_jobs=-1)]: Done 268 out of 430 | elapsed: 56.3min
+[Parallel(n_jobs=-1)]: Done 430 out of 430 | elapsed: 68.4min finished
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
   warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 13 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
@@ -262,58 +262,58 @@ LightGBM (T, t only)  test R2 0.365 | CV R2 0.393±0.105 | GroupCV R2 0.353±0.0
   warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 10 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
   warnings.warn(
-/Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 13 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
-  warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 13 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
   warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
   warnings.warn(
 /Users/gc45/MLProject/.venv/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 14 of parameter k1__k2__length_scale is close to the specified upper bound 100000.0. Increasing the bound and calling fit again may find a better value.
   warnings.warn(
-     model  method  GroupCV R2  GroupCV RMSE  GroupCV MAE  GroupCV MAPE  GroupCV R2 fold sd  CV R2  CV RMSE  CV MAE  CV MAPE  CV R2 fold sd  inner R2  seconds per search
-       ANN  optuna      0.2276       14.9841      11.2048       18.8486              0.1720 0.8358   6.9088  4.6864   7.5441         0.0784    0.8018             41.6639
-       ANN  random      0.1804       15.4355      11.5257       19.5177              0.1457 0.8194   7.2458  5.0149   8.1019         0.0581    0.7698             57.8920
-       ANN    grid      0.1938       15.3085      11.7350       19.9938              0.2115 0.8154   7.3254  4.9209   7.8626         0.0810    0.7992             33.7019
-       ANN default     -0.0059       17.0998      12.4961       20.8466              0.2391 0.7194   9.0310  6.0709   9.7148         0.1490       NaN                 NaN
-  CatBoost    grid      0.5336       11.6431       8.7827       14.4689              0.1649 0.8919   5.6057  3.7475   5.9325         0.0138    0.8867            216.0537
-  CatBoost  optuna      0.5629       11.2718       8.2005       13.7471              0.1545 0.8907   5.6364  3.7360   5.9274         0.0178    0.8892            431.3106
-  CatBoost  random      0.5521       11.4104       8.5611       14.1022              0.1878 0.8868   5.7355  3.8369   6.0928         0.0168    0.8841            497.6241
-  CatBoost default      0.5603       11.3050       8.3718       13.8822              0.1548 0.8812   5.8772  3.9313   6.2608         0.0169       NaN                 NaN
-ExtraTrees    grid      0.5271       11.7240       8.2195       14.5854              0.1661 0.8184   7.2656  4.9181   8.1273         0.0716    0.8165             93.0046
-ExtraTrees  optuna      0.5193       11.8208       8.3178       14.7647              0.1640 0.8094   7.4440  5.0273   8.3091         0.0835    0.7972             75.7230
-ExtraTrees default      0.5165       11.8545       8.2092       14.3003              0.1748 0.7927   7.7627  5.0486   8.3235         0.0982       NaN                 NaN
-ExtraTrees  random      0.4959       12.1054       8.6632       15.3526              0.1742 0.7591   8.3681  5.8876   9.9209         0.0496    0.7550             66.1042
-       GBR  random      0.4311       12.8598       9.2755       15.7043              0.2193 0.9019   5.3397  3.7673   6.0061         0.0296    0.8893            116.0210
-       GBR    grid      0.4773       12.3260       9.1933       15.3210              0.1647 0.8958   5.5024  3.7605   5.9461         0.0460    0.8888             87.0645
-       GBR  optuna      0.5180       11.8363       8.5425       14.2788              0.1612 0.8941   5.5472  3.9314   6.2092         0.0315    0.8939            164.2052
-       GBR default      0.4249       12.9289       9.5923       16.2280              0.2277 0.8200   7.2340  5.1215   8.2688         0.0402       NaN                 NaN
-        GP default      0.2588       14.6779      10.8339       18.2343              0.1223 0.8742   6.0476  3.8450   6.2324         0.0644       NaN                 NaN
-    HistGB  optuna      0.4598       12.5304       8.8629       15.3370              0.2274 0.8780   5.9548  3.9176   6.4170         0.0247    0.8698            162.0259
-    HistGB    grid      0.4943       12.1242       8.6020       14.9387              0.2078 0.8763   5.9971  4.0077   6.5274         0.0290    0.8684            113.7392
-    HistGB  random      0.4672       12.4453       8.7708       15.2449              0.2364 0.8741   6.0496  4.0533   6.6320         0.0225    0.8631             99.9757
-    HistGB default      0.4695       12.4183       8.9369       15.2663              0.1818 0.8499   6.6050  4.5035   7.4566         0.0314       NaN                 NaN
-       KNN    grid     -0.0295       17.2989      12.3207       22.2778              0.3206 0.6061  10.7010  7.8393  12.6380         0.1044    0.5585              7.5875
-       KNN default      0.0645       16.4904      11.9429       21.5887              0.3269 0.5864  10.9646  8.2173  13.4396         0.0964       NaN                 NaN
-       KNN  optuna     -0.1007       17.8869      12.7002       22.7866              0.2723 0.5764  11.0960  8.0067  12.8838         0.0804    0.5734              6.7002
-       KNN  random     -0.0259       17.2687      12.2316       22.1134              0.2614 0.5583  11.3305  8.1944  13.1174         0.1518    0.5355              7.4084
-  LightGBM  optuna      0.4750       12.3535       8.8878       15.3105              0.2380 0.8732   6.0701  3.9377   6.4320         0.0380    0.8720            119.9837
-  LightGBM    grid      0.4421       12.7344       9.3581       16.1589              0.2413 0.8706   6.1329  4.1897   6.8373         0.0240    0.8666             81.3724
-  LightGBM  random      0.4407       12.7505       9.2474       16.0141              0.2295 0.8656   6.2511  4.1017   6.8113         0.0349    0.8650             76.5158
-  LightGBM default      0.4986       12.0726       8.7293       15.0337              0.1679 0.8479   6.6499  4.4905   7.3913         0.0375       NaN                 NaN
-        RF    grid      0.4983       12.0758       8.6304       15.1174              0.1624 0.7910   7.7944  5.4989   9.1487         0.0630    0.7800            115.9107
-        RF  optuna      0.4909       12.1647       8.5906       15.0412              0.1602 0.7765   8.0610  5.7351   9.5258         0.0739    0.7688            121.5657
-        RF default      0.4661       12.4582       8.7524       15.0644              0.1766 0.7761   8.0670  5.4977   9.1054         0.0864       NaN                 NaN
-        RF  random      0.4806       12.2868       8.8423       15.5879              0.1750 0.7555   8.4306  6.1418  10.2886         0.0595    0.7348            101.7286
-       SVR  optuna      0.3202       14.0574      10.1611       16.8693              0.1476 0.8467   6.6754  4.2057   6.7039         0.0700    0.8372             14.2960
-       SVR  random      0.3425       13.8252      10.1495       17.0487              0.1125 0.8419   6.7784  4.2414   6.8863         0.0744    0.8266             13.5188
-       SVR    grid      0.3580       13.6612       9.8622       16.5701              0.1230 0.8245   7.1424  4.4344   7.1212         0.0967    0.8364             13.8086
-       SVR default      0.3171       14.0888      10.0641       17.8862              0.1458 0.6750   9.7201  6.2358  11.0088         0.1041       NaN                 NaN
-  Stacking   stack      0.5639       11.2586       8.0661       13.6189              0.1542 0.9051   5.2528  3.4878   5.6466         0.0134       NaN                 NaN
-    TabPFN default      0.4991       12.0662       8.8121       15.1003              0.1069 0.9236   4.7129  2.9844   4.9238         0.0410       NaN                 NaN
-   XGBoost default      0.5024       12.0269       8.4345       14.8033              0.2352 0.8711   6.1211  4.0372   6.5824         0.0433       NaN                 NaN
-   XGBoost  optuna      0.5024       12.0266       8.4041       14.4428              0.1966 0.8642   6.2831  3.9785   6.4968         0.0309    0.8715             85.9437
-   XGBoost  random      0.4421       12.7348       8.8097       14.9726              0.2623 0.8640   6.2878  4.0897   6.6665         0.0247    0.8701             89.0207
-   XGBoost    grid      0.4978       12.0825       8.6265       14.7401              0.2174 0.8602   6.3742  4.1639   6.7060         0.0278    0.8671             59.0478
+     model  method  GroupCV R2  GroupCV R  GroupCV RMSE  GroupCV MAE  GroupCV MAPE  GroupCV MBE  GroupCV R2 fold sd  CV R2   CV R  CV RMSE  CV MAE  CV MAPE  CV MBE  CV R2 fold sd  inner R2  seconds per search
+       ANN  optuna      0.2276     0.6122       14.9841      11.2048       18.8486       1.8247              0.1720 0.8358 0.9144   6.9088  4.6864   7.5441  0.1463         0.0784    0.8018             44.6657
+       ANN  random      0.1804     0.5736       15.4355      11.5257       19.5177       1.8636              0.1457 0.8194 0.9058   7.2458  5.0149   8.1019  0.0604         0.0581    0.7698             58.6732
+       ANN    grid      0.1938     0.5876       15.3085      11.7350       19.9938       1.4444              0.2115 0.8154 0.9049   7.3254  4.9209   7.8626  0.3546         0.0810    0.7992             41.3668
+       ANN default     -0.0059     0.4956       17.0998      12.4961       20.8466       2.0462              0.2391 0.7194 0.8511   9.0310  6.0709   9.7148 -0.3268         0.1490       NaN                 NaN
+  CatBoost    grid      0.5336     0.7464       11.6431       8.7827       14.4689      -2.5862              0.1649 0.8919 0.9476   5.6057  3.7475   5.9325 -1.0263         0.0138    0.8867            247.1421
+  CatBoost  optuna      0.5629     0.7573       11.2718       8.2005       13.7471      -1.6765              0.1545 0.8907 0.9464   5.6364  3.7360   5.9274 -0.9639         0.0178    0.8892            515.3288
+  CatBoost  random      0.5521     0.7526       11.4104       8.5611       14.1022      -2.0430              0.1878 0.8868 0.9451   5.7355  3.8369   6.0928 -1.0115         0.0168    0.8841            618.1367
+  CatBoost default      0.5603     0.7578       11.3050       8.3718       13.8822      -1.9988              0.1548 0.8812 0.9423   5.8772  3.9313   6.2608 -1.0182         0.0169       NaN                 NaN
+ExtraTrees    grid      0.5271     0.7320       11.7240       8.2195       14.5854       0.6502              0.1661 0.8184 0.9079   7.2656  4.9181   8.1273 -0.0219         0.0716    0.8165             82.2989
+ExtraTrees  optuna      0.5193     0.7275       11.8208       8.3178       14.7647       0.8283              0.1640 0.8094 0.9033   7.4440  5.0273   8.3091 -0.1187         0.0835    0.7972             83.0285
+ExtraTrees default      0.5165     0.7192       11.8545       8.2092       14.3003       0.3137              0.1748 0.7927 0.8908   7.7627  5.0486   8.3235  0.1023         0.0982       NaN                 NaN
+ExtraTrees  random      0.4959     0.7128       12.1054       8.6632       15.3526       0.7781              0.1742 0.7591 0.8778   8.3681  5.8876   9.9209 -0.1174         0.0496    0.7550             72.8354
+       GBR  random      0.4311     0.6857       12.8598       9.2755       15.7043      -0.0894              0.2193 0.9019 0.9498   5.3397  3.7673   6.0061 -0.2239         0.0296    0.8893            131.2139
+       GBR    grid      0.4773     0.7106       12.3260       9.1933       15.3210      -0.7793              0.1647 0.8958 0.9465   5.5024  3.7605   5.9461 -0.0686         0.0460    0.8888             97.0420
+       GBR  optuna      0.5180     0.7339       11.8363       8.5425       14.2788      -0.7563              0.1612 0.8941 0.9456   5.5472  3.9314   6.2092 -0.0319         0.0315    0.8939            182.1928
+       GBR default      0.4249     0.6681       12.9289       9.5923       16.2280       0.0149              0.2277 0.8200 0.9071   7.2340  5.1215   8.2688 -0.1431         0.0402       NaN                 NaN
+        GP default      0.2588     0.5652       14.6779      10.8339       18.2343       0.4865              0.1223 0.8742 0.9351   6.0476  3.8450   6.2324  0.2789         0.0644       NaN                 NaN
+    HistGB  optuna      0.4598     0.7011       12.5304       8.8629       15.3370       0.6675              0.2274 0.8780 0.9376   5.9548  3.9176   6.4170  0.0322         0.0247    0.8698            161.9993
+    HistGB    grid      0.4943     0.7168       12.1242       8.6020       14.9387       0.9583              0.2078 0.8763 0.9363   5.9971  4.0077   6.5274 -0.0994         0.0290    0.8684            114.8585
+    HistGB  random      0.4672     0.7015       12.4453       8.7708       15.2449       1.0271              0.2364 0.8741 0.9352   6.0496  4.0533   6.6320  0.0206         0.0225    0.8631            104.7918
+    HistGB default      0.4695     0.7086       12.4183       8.9369       15.2663       0.6811              0.1818 0.8499 0.9223   6.6050  4.5035   7.4566  0.2473         0.0314       NaN                 NaN
+       KNN    grid     -0.0295     0.3973       17.2989      12.3207       22.2778       5.4012              0.3206 0.6061 0.7791  10.7010  7.8393  12.6380 -0.0773         0.1044    0.5585              7.9559
+       KNN default      0.0645     0.4335       16.4904      11.9429       21.5887       5.0121              0.3269 0.5864 0.7661  10.9646  8.2173  13.4396 -0.0135         0.0964       NaN                 NaN
+       KNN  optuna     -0.1007     0.3928       17.8869      12.7002       22.7866       5.7073              0.2723 0.5764 0.7626  11.0960  8.0067  12.8838 -0.0709         0.0804    0.5734              9.0016
+       KNN  random     -0.0259     0.4250       17.2687      12.2316       22.1134       5.6281              0.2614 0.5583 0.7533  11.3305  8.1944  13.1174 -0.0046         0.1518    0.5355              7.9260
+  LightGBM  optuna      0.4750     0.6999       12.3535       8.8878       15.3105       1.1307              0.2380 0.8732 0.9346   6.0701  3.9377   6.4320  0.1181         0.0380    0.8720            136.7418
+  LightGBM    grid      0.4421     0.6981       12.7344       9.3581       16.1589       0.5157              0.2413 0.8706 0.9331   6.1329  4.1897   6.8373  0.0949         0.0240    0.8666             90.7459
+  LightGBM  random      0.4407     0.6907       12.7505       9.2474       16.0141       0.3856              0.2295 0.8656 0.9304   6.2511  4.1017   6.8113  0.1913         0.0349    0.8650             82.0242
+  LightGBM default      0.4986     0.7158       12.0726       8.7293       15.0337       0.7804              0.1679 0.8479 0.9209   6.6499  4.4905   7.3913  0.1851         0.0375       NaN                 NaN
+        RF    grid      0.4983     0.7073       12.0758       8.6304       15.1174       0.4420              0.1624 0.7910 0.8943   7.7944  5.4989   9.1487 -0.0501         0.0630    0.7800            123.9728
+        RF  optuna      0.4909     0.7014       12.1647       8.5906       15.0412       0.4499              0.1602 0.7765 0.8861   8.0610  5.7351   9.5258 -0.1059         0.0739    0.7688             90.3626
+        RF default      0.4661     0.6856       12.4582       8.7524       15.0644       0.0874              0.1766 0.7761 0.8828   8.0670  5.4977   9.1054  0.0073         0.0864       NaN                 NaN
+        RF  random      0.4806     0.6957       12.2868       8.8423       15.5879       0.4941              0.1750 0.7555 0.8761   8.4306  6.1418  10.2886 -0.0682         0.0595    0.7348            106.0919
+       SVR  optuna      0.3202     0.6045       14.0574      10.1611       16.8693      -0.3609              0.1476 0.8467 0.9207   6.6754  4.2057   6.7039 -0.0910         0.0700    0.8372             19.8797
+       SVR  random      0.3425     0.6074       13.8252      10.1495       17.0487      -0.1377              0.1125 0.8419 0.9176   6.7784  4.2414   6.8863  0.0472         0.0744    0.8266             16.2972
+       SVR    grid      0.3580     0.6162       13.6612       9.8622       16.5701      -0.4163              0.1230 0.8245 0.9093   7.1424  4.4344   7.1212 -0.0798         0.0967    0.8364             15.3276
+       SVR default      0.3171     0.5870       14.0888      10.0641       17.8862       2.2633              0.1458 0.6750 0.8250   9.7201  6.2358  11.0088  0.8901         0.1041       NaN                 NaN
+  Stacking   stack      0.5639     0.7576       11.2586       8.0661       13.6189      -0.8888              0.1542 0.9051 0.9514   5.2528  3.4878   5.6466  0.1685         0.0134       NaN                 NaN
+    TabPFN default      0.4991     0.7076       12.0662       8.8121       15.1003      -0.5593              0.1069 0.9236 0.9611   4.7129  2.9844   4.9238 -0.0622         0.0410       NaN                 NaN
+   XGBoost default      0.5024     0.7176       12.0269       8.4345       14.8033       1.1217              0.2352 0.8711 0.9334   6.1211  4.0372   6.5824 -0.1039         0.0433       NaN                 NaN
+   XGBoost  optuna      0.5024     0.7253       12.0266       8.4041       14.4428       0.0248              0.1966 0.8642 0.9307   6.2831  3.9785   6.4968  0.0132         0.0309    0.8715             91.6305
+   XGBoost  random      0.4421     0.6917       12.7348       8.8097       14.9726       0.0763              0.2623 0.8640 0.9305   6.2878  4.0897   6.6665 -0.0734         0.0247    0.8701             76.8270
+   XGBoost    grid      0.4978     0.7236       12.0825       8.6265       14.7401       0.6545              0.2174 0.8602 0.9292   6.3742  4.1639   6.7060 -0.1624         0.0278    0.8671             57.9736
      model best method  default CV R2  tuned CV R2  default CV RMSE  tuned CV RMSE  CV RMSE reduction %  default GroupCV R2  tuned GroupCV R2
        GBR      random         0.8200       0.9019           7.2340         5.3397              26.1861              0.4249            0.4311
   CatBoost        grid         0.8812       0.8919           5.8772         5.6057               4.6195              0.5603            0.5336
@@ -325,7 +325,7 @@ ExtraTrees  random      0.4959       12.1054       8.6632       15.3526         
 ExtraTrees        grid         0.7927       0.8184           7.7627         7.2656               6.4037              0.5165            0.5271
         RF        grid         0.7761       0.7910           8.0670         7.7944               3.3792              0.4661            0.4983
        KNN        grid         0.5864       0.6061          10.9646        10.7010               2.4041              0.0645           -0.0295
-[tune done in 3932s]
+[tune done in 4216s]
 
 ===== sensitivity =====
 best model: CatBoost tuned with grid: {'depth': 6, 'iterations': 1000, 'l2_leaf_reg': 1.0, 'learning_rate': 0.1, 'random_strength': 5.0}
@@ -363,7 +363,7 @@ torrefaction_time_min  0.036    0.010 0.036    0.003
      particle_size_mm  0.004    0.005 0.005    0.000
 sum S1 = 0.986
 saved SHAP, Sobol, OAT and PDP tables to results/
-[sensitivity done in 9s]
+[sensitivity done in 7s]
 
 ===== stats =====
 
@@ -403,28 +403,47 @@ evaluated on calibrated on  covered   n  half_width  coverage  target  model
        group        random      205 434       6.291     0.472     0.9 TabPFN
       random         group      431 434      20.827     0.993     0.9 TabPFN
       random        random      396 434       7.191     0.912     0.9 TabPFN
- series     R2  R2_sd    RMSE  model
-     10 0.2673 0.0723 14.5796 TabPFN
-     15 0.3703 0.0533 13.5196 TabPFN
-     20 0.3484 0.0335 13.7594 TabPFN
-     25 0.4198 0.0287 12.9838 TabPFN
-     30 0.4433 0.0278 12.7176 TabPFN
-     35 0.4377 0.0310 12.7814 TabPFN
-     40 0.4649 0.0121 12.4710 TabPFN
-     45 0.4815 0.0259 12.2741 TabPFN
+ series     R2  R2_sd      R    RMSE     MAE     MBE  model
+     10 0.2673 0.0723 0.5760 14.5796 11.0766 -2.0737 TabPFN
+     15 0.3703 0.0533 0.6168 13.5196 10.1340 -0.0628 TabPFN
+     20 0.3484 0.0335 0.6051 13.7594 10.2229 -0.3641 TabPFN
+     25 0.4198 0.0287 0.6516 12.9838  9.5108  0.2785 TabPFN
+     30 0.4433 0.0278 0.6699 12.7176  9.4644 -1.1220 TabPFN
+     35 0.4377 0.0310 0.6620 12.7814  9.3572 -0.1168 TabPFN
+     40 0.4649 0.0121 0.6834 12.4710  9.1158 -0.5296 TabPFN
+     45 0.4815 0.0259 0.6947 12.2741  8.9217 -0.4445 TabPFN
 evaluated on calibrated on  covered   n  half_width  coverage  target    model
        group         group      410 434      21.947     0.945     0.9 CatBoost
        group        random      240 434       7.938     0.553     0.9 CatBoost
       random         group      430 434      19.905     0.991     0.9 CatBoost
       random        random      400 434       9.318     0.922     0.9 CatBoost
- series      R2  R2_sd    RMSE    model
-     10 -0.0749 0.2212 17.5970 CatBoost
-     15  0.2117 0.0539 15.1300 CatBoost
-     20  0.2538 0.0912 14.7054 CatBoost
-     25  0.4301 0.0168 12.8700 CatBoost
-     30  0.3961 0.0711 13.2314 CatBoost
-     35  0.3936 0.0482 13.2688 CatBoost
-     40  0.4833 0.0398 12.2485 CatBoost
-     45  0.5148 0.0299 11.8716 CatBoost
-[stats done in 1087s]
+ series      R2  R2_sd      R    RMSE     MAE     MBE    model
+     10 -0.0749 0.2212 0.5555 17.5970 14.2035 -9.5186 CatBoost
+     15  0.2117 0.0539 0.6058 15.1300 12.2379 -6.3859 CatBoost
+     20  0.2538 0.0912 0.6386 14.7054 11.8361 -6.3008 CatBoost
+     25  0.4301 0.0168 0.6988 12.8700 10.0521 -4.0245 CatBoost
+     30  0.3961 0.0711 0.6924 13.2314 10.2731 -4.6905 CatBoost
+     35  0.3936 0.0482 0.6687 13.2688 10.0982 -3.6981 CatBoost
+     40  0.4833 0.0398 0.7197 12.2485  9.3937 -3.0999 CatBoost
+     45  0.5148 0.0299 0.7340 11.8716  8.8742 -2.6100 CatBoost
+[stats done in 972s]
+
+===== data_effect =====
+                                test                model           trained on     R2  R2_sd      R    RMSE     MAE      MBE
+        held-out original feedstocks               TabPFN        original only 0.3682 0.0198 0.6125 13.3639  9.4635   0.3949
+        held-out original feedstocks               TabPFN original + additions 0.3758 0.0121 0.6159 13.2839  9.4656   0.3011
+new literature feedstocks (external)               TabPFN        original only 0.2647    NaN 0.6567 14.7089 12.5043  -6.8416
+        held-out original feedstocks             CatBoost        original only 0.3175 0.1114 0.6070 13.8614 10.6033  -3.2498
+        held-out original feedstocks             CatBoost original + additions 0.3978 0.0668 0.6523 13.0354  9.8482  -2.4704
+new literature feedstocks (external)             CatBoost        original only 0.1774    NaN 0.7429 15.5576 13.0251 -10.3319
+        held-out original feedstocks           ExtraTrees        original only 0.3081 0.0235 0.5702 13.9853  9.8531   0.1275
+        held-out original feedstocks           ExtraTrees original + additions 0.3280 0.0189 0.5798 13.7829  9.6657   0.1393
+new literature feedstocks (external)           ExtraTrees        original only 0.3712    NaN 0.6997 13.6016 11.3997  -5.8550
+        held-out original feedstocks                  GBR        original only 0.1714 0.0429 0.5091 15.3029 10.6239   0.4178
+        held-out original feedstocks                  GBR original + additions 0.2270 0.0343 0.5381 14.7807 10.5496   0.6399
+new literature feedstocks (external)                  GBR        original only 0.4309    NaN 0.7794 12.9399 10.7535  -7.1529
+        held-out original feedstocks LightGBM (T, t only)        original only 0.3115 0.0381 0.5695 13.9486 10.1368   0.1559
+        held-out original feedstocks LightGBM (T, t only) original + additions 0.3092 0.0156 0.5651 13.9751  9.9993   1.3766
+new literature feedstocks (external) LightGBM (T, t only)        original only 0.3299    NaN 0.5954 14.0413 11.9956  -2.6877
+[data_effect done in 151s]
 pipeline exit 0

@@ -12,7 +12,6 @@ import numpy as np
 import optuna
 import pandas as pd
 from joblib import Parallel, delayed
-from sklearn.base import clone
 from sklearn.ensemble import StackingRegressor
 from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import GroupKFold, ParameterGrid, cross_val_score

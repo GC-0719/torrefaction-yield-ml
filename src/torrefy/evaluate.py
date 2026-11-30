@@ -10,11 +10,16 @@ from . import data, models
 
 
 def metrics(y_true, y_pred) -> dict:
+    """R2, Pearson R, RMSE, MAE, MAPE (%) and mean bias error (MBE = mean of predicted - measured;
+    positive = over-prediction), all in yield percentage points except R2, R and MAPE."""
+    t, p = np.asarray(y_true, float), np.asarray(y_pred, float)
     return {
-        "R2": r2_score(y_true, y_pred),
-        "RMSE": root_mean_squared_error(y_true, y_pred),
-        "MAE": mean_absolute_error(y_true, y_pred),
-        "MAPE": 100 * mean_absolute_percentage_error(y_true, y_pred),
+        "R2": r2_score(t, p),
+        "R": np.corrcoef(t, p)[0, 1] if p.std() > 0 and t.std() > 0 else np.nan,
+        "RMSE": root_mean_squared_error(t, p),
+        "MAE": mean_absolute_error(t, p),
+        "MAPE": 100 * mean_absolute_percentage_error(t, p),
+        "MBE": (p - t).mean(),
     }
 
 

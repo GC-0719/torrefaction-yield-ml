@@ -1,7 +1,8 @@
-"""Missing values: literature-based deterministic fills, fitted imputers, and the study comparing them.
+"""Missing values: exact deterministic fills, fitted imputers, and the study comparing them.
 
-Deterministic fills use published correlations or mass closure, so they need no fitting and cannot leak.
-Fitted imputers sit inside the model pipeline and are fit on training folds only.
+Deterministic fills (same feedstock series, proximate closure, O by difference) need no fitting and cannot leak.
+Published correlations (Parikh, Channiwala) are scored against measured values but not used: they do worse than
+the column mean here. Fitted imputers sit inside the model pipeline and are fit on training folds only.
 """
 import numpy as np
 import pandas as pd
@@ -110,7 +111,7 @@ def make_imputer(name: str):
     raise ValueError(name)
 
 
-NATIVE_NAN = {"LightGBM", "XGBoost"}  # the two native-NaN models in this study
+STUDY_NATIVE_NAN = {"LightGBM", "XGBoost"}  # native-NaN models among this study's three
 
 
 def masking_test(X: pd.DataFrame, groups: pd.Series, frac: float = 0.15, seeds=range(5)) -> pd.DataFrame:
@@ -141,14 +142,16 @@ def masking_test(X: pd.DataFrame, groups: pd.Series, frac: float = 0.15, seeds=r
 
 
 def _downstream(fill, imputer, set_name, feats, model_name, df, y, groups):
-    params = {"n_jobs": 1} if model_name in NATIVE_NAN else {}
+    params = {"n_jobs": 1} if model_name in STUDY_NATIVE_NAN else {}
     model = models.make(model_name, features=feats, imputer=imputer, **params)
     X = df[feats]
     rand = evaluate.cross_validate(model, X, y, evaluate.random_splits(X))
     group = evaluate.grouped_cv(model, X, y, groups)
     return {"literature fills": fill, "imputer": imputer, "features": set_name, "model": model_name,
-            "CV R2": rand["R2"].mean(), "CV RMSE": rand["RMSE"].mean(), "CV MAE": rand["MAE"].mean(),
-            "GroupCV R2": group["R2"].mean(), "GroupCV RMSE": group["RMSE"].mean()}
+            "CV R2": rand["R2"].mean(), "CV R": rand["R"].mean(), "CV RMSE": rand["RMSE"].mean(),
+            "CV MAE": rand["MAE"].mean(), "GroupCV R2": group["R2"].mean(), "GroupCV R": group["R"].mean(),
+            "GroupCV RMSE": group["RMSE"].mean(), "GroupCV MAE": group["MAE"].mean(),
+            "GroupCV MBE": group["MBE"].mean()}
 
 
 def run_study(quick: bool = False) -> pd.DataFrame:
@@ -171,7 +174,7 @@ def run_study(quick: bool = False) -> pd.DataFrame:
     imputers = ["median", "knn"] if quick else IMPUTERS
     tasks = [delayed(_downstream)(fill_on, imp, s, feats, m, filled if fill_on else raw, raw[C.TARGET], raw[C.GROUP])
              for fill_on in [False, True] for imp in imputers for s, feats in sets.items() for m in model_names
-             if not (imp == "none" and m not in NATIVE_NAN)]
+             if not (imp == "none" and m not in STUDY_NATIVE_NAN)]
     res = pd.DataFrame(Parallel(n_jobs=-1, verbose=0)(tasks)).round(4)
     suffix = "_quick" if quick else ""
     res.to_csv(out / f"imputation_study{suffix}.csv", index=False)

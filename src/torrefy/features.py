@@ -52,8 +52,10 @@ def run(only: list[str] | None = None) -> pd.DataFrame:
             rand = evaluate.cross_validate(model, X, y, rsplits)
             row = {"features": set_name, "n_features": len(feats), "model": label,
                    "GroupCV R2": group["R2"].mean(), "GroupCV R2 sd": group["R2"].std(),
-                   "GroupCV RMSE": group["RMSE"].mean(), "GroupCV MAE": group["MAE"].mean(),
-                   "CV R2": rand["R2"].mean(), "CV RMSE": rand["RMSE"].mean()}
+                   "GroupCV R": group["R"].mean(), "GroupCV RMSE": group["RMSE"].mean(),
+                   "GroupCV MAE": group["MAE"].mean(), "GroupCV MBE": group["MBE"].mean(),
+                   "CV R2": rand["R2"].mean(), "CV R": rand["R"].mean(), "CV RMSE": rand["RMSE"].mean(),
+                   "CV MAE": rand["MAE"].mean(), "CV MBE": rand["MBE"].mean()}
             rows.append(row)
             print(f"{set_name:<22} {label:<14} GroupCV R2 {row['GroupCV R2']:.3f} RMSE {row['GroupCV RMSE']:.2f} "
                   f"| CV R2 {row['CV R2']:.3f}", flush=True)

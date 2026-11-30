@@ -1,8 +1,8 @@
-"""Run the pipeline: uv run python run_pipeline.py [clean|features|selection|baseline|tune|sensitivity|stats|data_effect|all]"""
+"""Run the pipeline: uv run python run_pipeline.py [clean|features|selection|impute|baseline|tune|sensitivity|stats|data_effect|all]"""
 import argparse
 import time
 
-STEPS = ["clean", "features", "selection", "baseline", "tune", "sensitivity", "stats", "data_effect"]
+STEPS = ["clean", "features", "selection", "impute", "baseline", "tune", "sensitivity", "stats", "data_effect"]
 
 
 def main():
@@ -24,6 +24,9 @@ def main():
         elif step == "selection":
             from torrefy import features
             features.run_selection()
+        elif step == "impute":
+            from torrefy import impute
+            impute.run_study(quick=args.quick)
         elif step == "baseline":
             from torrefy import evaluate
             evaluate.run_baseline()

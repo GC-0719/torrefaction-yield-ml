@@ -2,6 +2,7 @@
 name = "torrefy"
 version = "0.1.0"
 description = "ML prediction of torrefied solid yield of forest residues"
+readme = "README.md"
 authors = [
     { name = "GC-0719", email = "gopichandyaragarla@gmail.com" }
 ]
@@ -10,12 +11,10 @@ dependencies = [
     "catboost>=1.2.10",
     "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",
-    "openpyxl>=3.1.5",
     "optuna>=5.0.0",
     "pandas>=3.1.0",
     "salib>=1.6.0",
     "scikit-learn>=1.9.1",
-    "seaborn>=0.13.2",
     "shap>=0.51.0",
     "tabpfn>=10.2.0",
     "xgboost>=3.2.0",
@@ -30,4 +29,9 @@ dev = [
     "ipykernel>=7.4.0",
     "jupyter>=1.1.1",
     "nbconvert>=7.17.2",
+    "openpyxl>=3.1.5",
+    "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
